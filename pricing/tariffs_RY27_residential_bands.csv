@@ -1,0 +1,168 @@
+tariff_id,rule_order,band,rate_per_kwh,months,days,from_hour,to_hour
+topenergy,1,peak,0.1263,all,weekdays,7,9.5
+topenergy,2,peak,0.1263,all,weekdays,17.5,20
+topenergy,3,shoulder,0.11,all,weekdays,9.5,17.5
+topenergy,4,shoulder,0.11,all,weekdays,20,22
+topenergy,5,shoulder,0.11,all,weekends,7,22
+topenergy,6,off,0.0648,all,all other times,,
+northpower,1,peak,0.1491,all,weekdays,7,9.5
+northpower,2,peak,0.1491,all,weekdays,17.5,20
+northpower,3,shoulder,0.0374,all,weekdays,9.5,17.5
+northpower,4,shoulder,0.0374,all,weekdays,20,22
+northpower,5,shoulder,0.0374,all,weekends,7,22
+northpower,6,off,0,all,all other times,,
+vector-akl,1,peak,0.1047,"6,7,8",all days,7,11
+vector-akl,2,peak,0.1047,"5,6,7,8,9",all days,17,22
+vector-akl,3,off,0,all,all other times,,
+vector-nth,1,peak,0.1047,"6,7,8",all days,7,11
+vector-nth,2,peak,0.1047,"5,6,7,8,9",all days,17,22
+vector-nth,3,off,0,all,all other times,,
+counties,1,peak,0.223,all,weekdays,7,11
+counties,2,peak,0.223,all,weekdays,17,21
+counties,3,off,0.073,all,all other times,,
+wel,1,peak,0.1158,all,weekdays,7,9.5
+wel,2,peak,0.1158,all,weekdays,17.5,20
+wel,3,shoulder,0.0541,all,weekdays,9.5,17.5
+wel,4,shoulder,0.0541,all,weekdays,20,22
+wel,5,shoulder,0.0541,all,weekends,7,22
+wel,6,off,0.0181,all,all other times,,
+waipa,1,peak,0.2963,all,all days,7,9.5
+waipa,2,peak,0.2963,all,all days,17.5,20
+waipa,3,shoulder,0.1407,all,all days,9.5,17.5
+waipa,4,shoulder,0.1407,all,all days,20,22
+waipa,5,off,0.01,all,all other times,,
+pco-west-a,1,peak_winter,0.1866,"5,6,7,8,9",weekdays,7,11
+pco-west-a,2,peak_winter,0.1866,"5,6,7,8,9",weekdays,17,21
+pco-west-a,3,peak_summer,0.1643,all,weekdays,7,11
+pco-west-a,4,peak_summer,0.1643,all,weekdays,17,21
+pco-west-a,5,off,0.0741,all,all other times,,
+pco-west-b,1,peak_winter,0.2396,"5,6,7,8,9",weekdays,7,11
+pco-west-b,2,peak_winter,0.2396,"5,6,7,8,9",weekdays,17,21
+pco-west-b,3,peak_summer,0.2168,all,weekdays,7,11
+pco-west-b,4,peak_summer,0.2168,all,weekdays,17,21
+pco-west-b,5,off,0.0945,all,all other times,,
+pco-tauranga,1,peak_winter,0.1758,"5,6,7,8,9",weekdays,7,11
+pco-tauranga,2,peak_winter,0.1758,"5,6,7,8,9",weekdays,17,21
+pco-tauranga,3,peak_summer,0.1597,all,weekdays,7,11
+pco-tauranga,4,peak_summer,0.1597,all,weekdays,17,21
+pco-tauranga,5,off,0.0415,all,all other times,,
+pco-valley,1,peak_winter,0.2072,"5,6,7,8,9",weekdays,7,11
+pco-valley,2,peak_winter,0.2072,"5,6,7,8,9",weekdays,17,21
+pco-valley,3,peak_summer,0.1972,all,weekdays,7,11
+pco-valley,4,peak_summer,0.1972,all,weekdays,17,21
+pco-valley,5,off,0.0566,all,all other times,,
+pco-ncoro,1,peak_winter,0.1972,"5,6,7,8,9",weekdays,7,11
+pco-ncoro,2,peak_winter,0.1972,"5,6,7,8,9",weekdays,17,21
+pco-ncoro,3,peak_summer,0.1972,all,weekdays,7,11
+pco-ncoro,4,peak_summer,0.1972,all,weekdays,17,21
+pco-ncoro,5,off,0.0534,all,all other times,,
+unison-hb,1,peak,0.153,all,weekdays,7,11
+unison-hb,2,peak,0.153,all,weekdays,17,21
+unison-hb,3,shoulder,0.129,all,weekdays,11,17
+unison-hb,4,shoulder,0.129,all,weekdays,21,23
+unison-hb,5,shoulder,0.129,all,weekends,7,23
+unison-hb,6,off,0,all,all other times,,
+unison-rt,1,peak,0.136,all,weekdays,7,11
+unison-rt,2,peak,0.136,all,weekdays,17,21
+unison-rt,3,shoulder,0.106,all,weekdays,11,17
+unison-rt,4,shoulder,0.106,all,weekdays,21,23
+unison-rt,5,shoulder,0.106,all,weekends,7,23
+unison-rt,6,off,0,all,all other times,,
+electra,1,peak,0.1675,all,weekdays,7,11
+electra,2,peak,0.1675,all,weekdays,17,21
+electra,3,off,0.0675,all,all other times,,
+well,1,peak,0.1451,"5,6,7,8,9",weekdays,7,11
+well,2,peak,0.1451,"5,6,7,8,9",weekdays,17,21
+well,3,off,0.0251,all,all other times,,
+orion,1,super_off,0,all,all days,3,5
+orion,2,weekend,0.03636,all,weekends,0,24
+orion,3,peak,0.14192,all,weekdays,7,11
+orion,4,peak,0.14192,all,weekdays,17,22
+orion,5,shoulder,0.07993,all,weekdays,5,7
+orion,6,shoulder,0.07993,all,weekdays,11,17
+orion,7,off,0.00657,all,all other times,,
+aurora-dun,1,peak,0.3226,all,all days,7,12
+aurora-dun,2,peak,0.3226,all,all days,17,22
+aurora-dun,3,off,0.1726,all,all other times,,
+aurora-cen,1,peak,0.2503,all,all days,7,12
+aurora-cen,2,peak,0.2503,all,all days,17,22
+aurora-cen,3,off,0.1003,all,all other times,,
+aurora-qtn,1,peak,0.1987,all,all days,7,12
+aurora-qtn,2,peak,0.1987,all,all days,17,22
+aurora-qtn,3,off,0.1387,all,all other times,,
+alpine-lca,1,day,0.0176,all,all days,7,23
+alpine-lca,2,night,0.0155,all,all other times,,
+alpine-hca,1,day,0.0176,all,all days,7,23
+alpine-hca,2,night,0.0155,all,all other times,,
+mainpower,1,anytime,0.06528,all,all other times,,
+ntasman,1,peak,0.0982,all,weekdays,7,23
+ntasman,2,off,0.0248,all,all other times,,
+ntnelson,1,peak,0.0449,all,weekdays,7,23
+ntnelson,2,off,0.0167,all,all other times,,
+buller,1,anytime,0.0928,all,all other times,,
+tpcl-urban,1,peak,0.11319,all,all days,7,11
+tpcl-urban,2,peak,0.11319,all,all days,17,21
+tpcl-urban,3,shoulder,0.0881,all,all days,11,17
+tpcl-urban,4,shoulder,0.0881,all,all days,21,23
+tpcl-urban,5,night,0.0222,all,all other times,,
+tpcl-rural,1,peak,0.11319,all,all days,7,11
+tpcl-rural,2,peak,0.11319,all,all days,17,21
+tpcl-rural,3,shoulder,0.0881,all,all days,11,17
+tpcl-rural,4,shoulder,0.0881,all,all days,21,23
+tpcl-rural,5,night,0.0222,all,all other times,,
+otagonet,1,peak,0.14388,all,all days,7,11
+otagonet,2,peak,0.14388,all,all days,17,21
+otagonet,3,shoulder,0.118999,all,all days,11,17
+otagonet,4,shoulder,0.118999,all,all days,21,23
+otagonet,5,night,0.0228,all,all other times,,
+lakeland,1,winter,0.234,"5,6,7,8,9",all days,0,24
+lakeland,2,summer,0.1555,all,all other times,,
+marlborough,1,peak,0.1015,all,weekdays,7,11
+marlborough,2,peak,0.1015,all,weekdays,17,21
+marlborough,3,off,0,all,all other times,,
+eil,1,peak,0.0814,all,all days,7,11
+eil,2,peak,0.0814,all,all days,17,21
+eil,3,shoulder,0.0565,all,all days,11,17
+eil,4,shoulder,0.0565,all,all days,21,23
+eil,5,night,0.01,all,all other times,,
+firstlight,1,peak,0.1149,all,weekdays,7,11
+firstlight,2,peak,0.1149,all,weekdays,17,21
+firstlight,3,off,0.0312,all,all other times,,
+centralines,1,peak,0.3195,all,weekdays,7,11
+centralines,2,peak,0.3195,all,weekdays,17,21
+centralines,3,shoulder,0.1917,all,weekdays,11,17
+centralines,4,shoulder,0.1917,all,weekdays,21,23
+centralines,5,shoulder,0.1917,all,weekends,7,11
+centralines,6,shoulder,0.1917,all,weekends,17,21
+centralines,7,off,0,all,all other times,,
+waitaki,1,day,0.03573,all,all days,7,23
+waitaki,2,night,0.00397,all,all other times,,
+horizon,1,peak,0.07528,all,weekdays,7,11
+horizon,2,peak,0.07528,all,weekdays,17,21
+horizon,3,off,0.041,all,all other times,,
+scanpower,1,day,0.16,all,all days,7,23
+scanpower,2,night,0.03,all,all other times,,
+tlc-n-high,1,peak,0.1425,all,all days,7,9.5
+tlc-n-high,2,peak,0.1425,all,all days,17.5,20
+tlc-n-high,3,shoulder,0.098,all,all days,9.5,17.5
+tlc-n-high,4,shoulder,0.098,all,all days,20,23
+tlc-n-high,5,off,0.0025,all,all other times,,
+tlc-n-low,1,peak,0.1425,all,all days,7,9.5
+tlc-n-low,2,peak,0.1425,all,all days,17.5,20
+tlc-n-low,3,shoulder,0.098,all,all days,9.5,17.5
+tlc-n-low,4,shoulder,0.098,all,all days,20,23
+tlc-n-low,5,off,0.0025,all,all other times,,
+tlc-s-high,1,peak,0.1425,all,all days,7,9.5
+tlc-s-high,2,peak,0.1425,all,all days,17.5,20
+tlc-s-high,3,shoulder,0.098,all,all days,9.5,17.5
+tlc-s-high,4,shoulder,0.098,all,all days,20,23
+tlc-s-high,5,off,0.0025,all,all other times,,
+tlc-s-low,1,peak,0.1425,all,all days,7,9.5
+tlc-s-low,2,peak,0.1425,all,all days,17.5,20
+tlc-s-low,3,shoulder,0.098,all,all days,9.5,17.5
+tlc-s-low,4,shoulder,0.098,all,all days,20,23
+tlc-s-low,5,off,0.0025,all,all other times,,
+westpower,1,day,0.18679,all,all days,7,23
+westpower,2,night,0.0426,all,all other times,,
+eanetworks,1,day,0.108,all,weekdays,7,21
+eanetworks,2,nightwe,0.0452,all,all other times,,

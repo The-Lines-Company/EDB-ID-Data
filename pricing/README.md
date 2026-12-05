@@ -17,6 +17,7 @@
 | `other_ry27_urls` | Other current pricing documents (extra regional schedules, pricing policy, cost of supply model), separated by `;` |
 | `doc_patterns` | Filename or path fragments that identify pricing documents on the page, separated by `;` |
 | `access_test` | Result of a test fetch of `pricing_page_url` on 6 Dec 2026 (see below) |
+| `runner_result` | What happened for this EDB on the first GitHub Actions run |
 | `fetch_mode` | What the scheduled fetcher should do for this EDB |
 | `notes` | Quirks worth knowing |
 
@@ -24,23 +25,35 @@
 
 `fetch_mode`: `scrape` one page; `scrape_multi` two pages or sub-pages; `check_known` watch the page for changes and re-check known URLs; `manual` expect a manual drop into `inbox/`; `inactive` no longer prices separately.
 
-## Current picture (RY27)
+## Files
 
-- 29 rows, 28 active. Nelson Electricity amalgamated with Network Tasman on 31 March 2026, and the Nelson area is now priced in Network Tasman's schedule.
-- Firstlight Network has been Powerco-owned since 31 July 2026, so its RY28 prices may appear on Powerco's site.
-- 18 EDBs look straightforward to scrape (`scrape` or `scrape_multi`). Another 5 need the known-URL approach because their links are rendered client-side.
-- 5 will probably need a manual drop: Alpine (stale disclosures page), EA Networks, Horizon (blocked), Scanpower, Westpower.
-- Schedule URL not yet captured: EA Networks, Electricity Invercargill (behind a sub-page), Horizon, Orion, Scanpower, Westpower.
-- Test fetches went through Claude's web tools, not a GitHub runner. The first Action run is the real test, and some sites that loaded here may still refuse it (TLC's PDFs were blocked in October).
+| File | Contents |
+|---|---|
+| `sources.csv` | The register (one row per EDB) |
+| `manifest.csv` | Every pricing document the fetcher holds: EDB, type, pricing year, file name, source URL, SHA-256, date found. Copied from the private `EDB-pricing-raw` repo, which holds the files themselves |
+| `tariffs_RY27_residential.csv` | Standard (non-LFC) residential tariff for each pricing region, 1 April 2026: fixed charge, band rates, posted discounts, source and caveats. 43 tariffs across 28 EDBs |
+| `tariffs_RY27_residential_bands.csv` | When each band applies: one row per rule (months, weekdays/weekends, hours). Rules are in priority order per tariff, first match wins, and the last row is "all other times" |
+
+All prices are $ excluding GST. `pricing_year` is the year prices start (RY2027 is 2026).
+
+The RY27 tariff tables were compiled in October 2026 from the published schedules (and copies supplied for TLC, Horizon, Scanpower, Westpower and EA Networks). Assumptions are flagged in `notes`, mostly where a schedule doesn't state band hours or winter months. Vector's transmission is an estimate because Vector bills it to retailers by GXP.
+
+## Status after the first run (6 Dec 2026)
+
+- **22 of 28 active EDBs** have both a schedule and a methodology on file, collected automatically (76 documents).
+- **Blocked GitHub's servers:** Alpine, Buller, Horizon and Unison. These need manual drops into `inbox/` in `EDB-pricing-raw`.
+- **Nothing published online:** Scanpower (no RY27 documents linked), plus Westpower's schedule (methodology collected). Manual drops for these too.
+- Electra's and OtagoNet's methodology files had moved since the register was built; the scraper found the new locations, and the register now holds them.
+
+`runner_result` in the register records what happened for each EDB on that run.
 
 ## Planned layout
 
 ```
-pricing/
-  sources.csv          this register
-  manifest.csv         every document found: code, doc type, pricing year, URL, date found, sha256
-  inbox/               manual drops for blocked sites; filed on the next run
-  raw/{code}/RY28/     downloaded originals (private repo)
-  tariffs_RY27.csv     extracted tariff table (seeded from the Oct 2026 dataset)
-  methodology_RY27.csv one-row-per-EDB methodology summary
+pricing/                     (this repo, public)
+  sources.csv  manifest.csv  tariffs_RY27_residential*.csv
+EDB-pricing-raw              (private)
+  raw/{CODE}/{year}/         downloaded originals
+  inbox/                     manual drops for blocked sites
+  manifest.csv               master manifest
 ```
