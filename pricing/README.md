@@ -38,11 +38,10 @@ All prices are $ excluding GST. `pricing_year` is the year prices start (RY2027 
 
 The RY27 tariff tables were compiled in October 2026 from the published schedules (and copies supplied for TLC, Horizon, Scanpower, Westpower and EA Networks). Assumptions are flagged in `notes`, mostly where a schedule doesn't state band hours or winter months. Vector's transmission is an estimate because Vector bills it to retailers by GXP.
 
-## Status after the first run (6 Dec 2026)
+## Status (6 Dec 2026)
 
-- **22 of 28 active EDBs** have both a schedule and a methodology on file, collected automatically (76 documents).
-- **Blocked GitHub's servers:** Alpine, Buller, Horizon and Unison. These need manual drops into `inbox/` in `EDB-pricing-raw`.
-- **Nothing published online:** Scanpower (no RY27 documents linked), plus Westpower's schedule (methodology collected). Manual drops for these too.
+- **All 28 active EDBs** have their RY27 pricing schedule (or pricing policy with the rates) and pricing methodology on file: 89 documents.
+- 22 EDBs are collected automatically. Alpine, Buller, Horizon and Unison block GitHub's servers, and Scanpower and Westpower (schedule) don't link their documents online, so these six came in as manual drops. A Claude scheduled task watches the four blocked sites and notifies when new documents appear.
 - Electra's and OtagoNet's methodology files had moved since the register was built; the scraper found the new locations, and the register now holds them.
 
 `runner_result` in the register records what happened for each EDB on that run.
