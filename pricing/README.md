@@ -34,9 +34,17 @@
 | `tariffs_RY27_residential.csv` | Standard (non-LFC) residential tariff for each pricing region, 1 April 2026: fixed charge, band rates, posted discounts, source and caveats. 43 tariffs across 28 EDBs |
 | `tariffs_RY27_residential_bands.csv` | When each band applies: one row per rule (months, weekdays/weekends, hours). Rules are in priority order per tariff, first match wins, and the last row is "all other times" |
 
+| `loadshape_residential.csv` | Stylised residential load shape: share of annual kWh in each month x weekday/weekend x half-hour (1,152 buckets summing to 1). Winter-peaking, written as an assumption in October 2026, not measured data; replace with interval data to sharpen results |
+| `annual_charge.py` | Prices any annual consumption on every tariff using the two tables and the load shape (`python pricing/annual_charge.py --kwh 8000`) |
+| `annual_charge_8000kWh_RY27.csv` | Output for 8,000 kWh: fixed, variable, gross, c/kWh, fixed share, posted discount, net, rank |
+
 All prices are $ excluding GST. `pricing_year` is the year prices start (RY2027 is 2026).
 
 The RY27 tariff tables were compiled in October 2026 from the published schedules (and copies supplied for TLC, Horizon, Scanpower, Westpower and EA Networks). Assumptions are flagged in `notes`, mostly where a schedule doesn't state band hours or winter months. Vector's transmission is an estimate because Vector bills it to retailers by GXP.
+
+## Annual charge method
+
+Annual kWh is spread over the load-shape buckets, and each bucket is priced at the band whose rule matches its month, day type and start time (first match wins, else the default band). kWh are grossed up by the tariff's loss factor where a schedule prices at the GXP (OtagoNet, Scanpower), and Vector's estimated transmission adder is included. Fixed charge x 365. Gross excludes discounts; posted discounts are shown separately and netted off in `total_net` (discounts paid outside schedules, e.g. trust dividends, aren't included). Public holidays are treated as normal days. These are standard (non-LFC) tariffs: at 8,000 kWh Electra technically puts a customer on its low-user tariff.
 
 ## Status (6 Dec 2026)
 
