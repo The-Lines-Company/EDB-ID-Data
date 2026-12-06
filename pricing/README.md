@@ -34,9 +34,14 @@
 | `tariffs_RY27_residential.csv` | Standard (non-LFC) residential tariff for each pricing region, 1 April 2026: fixed charge, band rates, posted discounts, source and caveats. 43 tariffs across 28 EDBs |
 | `tariffs_RY27_residential_bands.csv` | When each band applies: one row per rule (months, weekdays/weekends, hours). Rules are in priority order per tariff, first match wins, and the last row is "all other times" |
 
+| `tou_alignment.py` | Builds the two ToU alignment files below from the tariff tables (`python pricing/tou_alignment.py`) |
+| `tou_band_summary_RY27.csv` | One row per tariff: structure, winter weekday peak window, shoulder, weekend treatment, summer peak, overlap with the common peak core (07:00-09:30 and 17:30-20:00), pattern group, and whether the bands were checked against the documents |
+| `tou_halfhour_matrix_RY27.csv` | Band class (peak, shoulder, low, day, flat) for every tariff x season (July / January) x weekday/weekend x half-hour |
 | `loadshape_residential.csv` | Stylised residential load shape: share of annual kWh in each month x weekday/weekend x half-hour (1,152 buckets summing to 1). Winter-peaking, written as an assumption in October 2026, not measured data; replace with interval data to sharpen results |
 | `annual_charge.py` | Prices any annual consumption on every tariff using the two tables and the load shape (`python pricing/annual_charge.py --kwh 8000`) |
 | `annual_charge_8000kWh_RY27.csv` | Output for 8,000 kWh: fixed, variable, gross, c/kWh, fixed share, posted discount, net, rank |
+
+`bands_check` in the tariff table records the 6 Dec 2026 check of band hours against the downloaded schedules and methodologies: 31 tariffs confirmed, 6 corrected (Powerco and Wellington winter is April to September, not May to September; Powerco North Coromandel peak includes weekends), Horizon and Waipā days not stated, Westpower hours not stated.
 
 All prices are $ excluding GST. `pricing_year` is the year prices start (RY2027 is 2026).
 
