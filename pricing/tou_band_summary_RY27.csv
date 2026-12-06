@@ -1,0 +1,44 @@
+tariff_id,edb_id_name,code,region,structure,peak_window_winter_weekday,day_window,shoulder_window_weekday,weekend_treatment,peak_days,summer_peak,peak_hours_per_weekday,core_overlap,pattern_group,bands_check
+centralines,Centralines,CEN,Central Hawke's Bay,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00","shoulder 07:00-11:00, 17:00-21:00",weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+counties,Counties Energy,CTY,Counties,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+electra,Electra,ELE,Kāpiti and Horowhenua,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+eil,Electricity Invercargill,EIL,Invercargill and Bluff,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",peak as weekdays,weekdays and weekends,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+firstlight,Firstlight Network,FLN,Tairāwhiti and Wairoa,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+horizon,Horizon Networks,HOR,Eastern Bay of Plenty,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00","hours confirmed, days not stated"
+marlborough,Marlborough Lines,MLL,Marlborough (non-remote),peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+otagonet,OtagoNet,OJV,South and East Otago,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",peak as weekdays,weekdays and weekends,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+pco-tauranga,Powerco,PCO,Bay of Plenty and Tauranga,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+pco-valley,Powerco,PCO,"Coromandel, Thames and South Waikato",peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+pco-ncoro,Powerco,PCO,North Coromandel,peak/off-peak,"07:00-11:00, 17:00-21:00",,,peak as weekdays,weekdays and weekends,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+pco-west-a,Powerco,PCO,"Western zone A (Taranaki, Whanganui, Manawātū)",peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+pco-west-b,Powerco,PCO,"Western zone B (Wairarapa, Hāwera, Marton, Ohakune etc)",peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+tpcl-rural,The Power Company,TPC,Southland rural,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",peak as weekdays,weekdays and weekends,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+tpcl-urban,The Power Company,TPC,Southland urban,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",peak as weekdays,weekdays and weekends,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+unison-hb,Unison Networks,UNI,Hawke's Bay,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",shoulder 07:00-23:00,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+unison-rt,Unison Networks,UNI,Rotorua and Taupō,peak/shoulder/off-peak,"07:00-11:00, 17:00-21:00",,"11:00-17:00, 21:00-23:00",shoulder 07:00-23:00,weekdays,same as winter,8.0,100%,"A: 07:00-11:00, 17:00-21:00",confirmed
+well,Wellington Electricity,WELL,Wellington,peak/off-peak,"07:00-11:00, 17:00-21:00",,,all low,weekdays,no peak in summer,8.0,100%,"A: 07:00-11:00, 17:00-21:00",corrected
+northpower,Northpower,NPW,Whangārei and Kaipara,peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-22:00",shoulder 07:00-22:00,weekdays,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+tlc-n-high,The Lines Company,TLC,"Northern, WESCT (high density)",peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-23:00",peak as weekdays,weekdays and weekends,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+tlc-n-low,The Lines Company,TLC,"Northern, WESCT (low density)",peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-23:00",peak as weekdays,weekdays and weekends,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+tlc-s-high,The Lines Company,TLC,"Southern, non-WESCT (high density)",peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-23:00",peak as weekdays,weekdays and weekends,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+tlc-s-low,The Lines Company,TLC,"Southern, non-WESCT (low density)",peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-23:00",peak as weekdays,weekdays and weekends,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+topenergy,Top Energy,TOP,Far North,peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-22:00",shoulder 07:00-22:00,weekdays,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+wel,WEL Networks,WEL,Waikato,peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-22:00",shoulder 07:00-22:00,weekdays,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00",confirmed
+waipa,Waipa Networks,WAI,Waipā,peak/shoulder/off-peak,"07:00-09:30, 17:30-20:00",,"09:30-17:30, 20:00-22:00",peak as weekdays,weekdays and weekends,same as winter,5.0,100%,"B: 07:00-09:30, 17:30-20:00","hours confirmed, days not stated"
+alpine-hca,Alpine Energy,ALP,South Canterbury (high-cost area),day/night,,07:00-23:00,,day/night as weekdays,weekdays and weekends,,,,C: day 07:00-23:00,confirmed
+alpine-lca,Alpine Energy,ALP,South Canterbury (low-cost area),day/night,,07:00-23:00,,day/night as weekdays,weekdays and weekends,,,,C: day 07:00-23:00,confirmed
+waitaki,Network Waitaki,NWL,North Otago,day/night,,07:00-23:00,,day/night as weekdays,weekdays and weekends,,,,C: day 07:00-23:00,confirmed
+scanpower,Scanpower,SCN,"Northern Tararua (Dannevirke, Woodville)",day/night,,07:00-23:00,,day/night as weekdays,weekdays and weekends,,,,C: day 07:00-23:00,confirmed (schedule)
+westpower,Westpower,WPW,West Coast,day/night,,07:00-23:00,,day/night as weekdays,weekdays and weekends,,,,C: day 07:00-23:00,hours not stated
+orion,Orion NZ,ORN,Christchurch and central Canterbury,peak/shoulder/off-peak,"07:00-11:00, 17:00-22:00",,"05:00-07:00, 11:00-17:00",all low,weekdays,same as winter,9.0,100%,"D: 07:00-11:00, 17:00-22:00",confirmed
+vector-akl,Vector Lines,VEC,Auckland,peak/off-peak,"07:00-11:00, 17:00-22:00",,,peak as weekdays,weekdays and weekends,no peak in summer,9.0,100%,"D: 07:00-11:00, 17:00-22:00",confirmed
+vector-nth,Vector Lines,VEC,Northern,peak/off-peak,"07:00-11:00, 17:00-22:00",,,peak as weekdays,weekdays and weekends,no peak in summer,9.0,100%,"D: 07:00-11:00, 17:00-22:00",confirmed
+aurora-cen,Aurora Energy,AUR,Central Otago and Wānaka,peak/off-peak,"07:00-12:00, 17:00-22:00",,,peak as weekdays,weekdays and weekends,same as winter,10.0,100%,"E: 07:00-12:00, 17:00-22:00",confirmed
+aurora-dun,Aurora Energy,AUR,Dunedin,peak/off-peak,"07:00-12:00, 17:00-22:00",,,peak as weekdays,weekdays and weekends,same as winter,10.0,100%,"E: 07:00-12:00, 17:00-22:00",confirmed
+aurora-qtn,Aurora Energy,AUR,Queenstown,peak/off-peak,"07:00-12:00, 17:00-22:00",,,peak as weekdays,weekdays and weekends,same as winter,10.0,100%,"E: 07:00-12:00, 17:00-22:00",confirmed
+buller,Buller Electricity,BUL,Buller,flat,,,,flat,,,,,F: flat,n/a
+mainpower,MainPower NZ,MPW,North Canterbury,flat,,,,flat,,,,,F: flat,n/a
+lakeland,OtagoNet,OJV,Lakeland (Wānaka and Queenstown edge),flat,,,,flat,,,,,F: flat,confirmed
+ntnelson,Network Tasman,NTL,Nelson (former Nelson Electricity),peak/off-peak,07:00-23:00,,,all low,weekdays,same as winter,16.0,100%,G: 07:00-23:00,confirmed
+ntasman,Network Tasman,NTL,Tasman,peak/off-peak,07:00-23:00,,,all low,weekdays,same as winter,16.0,100%,G: 07:00-23:00,confirmed
+eanetworks,EA Networks,EAN,Mid Canterbury,day/night,,07:00-21:00,,all low,weekdays,,,,H: day 07:00-21:00,confirmed

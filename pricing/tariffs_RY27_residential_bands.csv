@@ -31,30 +31,30 @@ waipa,2,peak,0.2963,all,all days,17.5,20
 waipa,3,shoulder,0.1407,all,all days,9.5,17.5
 waipa,4,shoulder,0.1407,all,all days,20,22
 waipa,5,off,0.01,all,all other times,,
-pco-west-a,1,peak_winter,0.1866,"5,6,7,8,9",weekdays,7,11
-pco-west-a,2,peak_winter,0.1866,"5,6,7,8,9",weekdays,17,21
+pco-west-a,1,peak_winter,0.1866,"4,5,6,7,8,9",weekdays,7,11
+pco-west-a,2,peak_winter,0.1866,"4,5,6,7,8,9",weekdays,17,21
 pco-west-a,3,peak_summer,0.1643,all,weekdays,7,11
 pco-west-a,4,peak_summer,0.1643,all,weekdays,17,21
 pco-west-a,5,off,0.0741,all,all other times,,
-pco-west-b,1,peak_winter,0.2396,"5,6,7,8,9",weekdays,7,11
-pco-west-b,2,peak_winter,0.2396,"5,6,7,8,9",weekdays,17,21
+pco-west-b,1,peak_winter,0.2396,"4,5,6,7,8,9",weekdays,7,11
+pco-west-b,2,peak_winter,0.2396,"4,5,6,7,8,9",weekdays,17,21
 pco-west-b,3,peak_summer,0.2168,all,weekdays,7,11
 pco-west-b,4,peak_summer,0.2168,all,weekdays,17,21
 pco-west-b,5,off,0.0945,all,all other times,,
-pco-tauranga,1,peak_winter,0.1758,"5,6,7,8,9",weekdays,7,11
-pco-tauranga,2,peak_winter,0.1758,"5,6,7,8,9",weekdays,17,21
+pco-tauranga,1,peak_winter,0.1758,"4,5,6,7,8,9",weekdays,7,11
+pco-tauranga,2,peak_winter,0.1758,"4,5,6,7,8,9",weekdays,17,21
 pco-tauranga,3,peak_summer,0.1597,all,weekdays,7,11
 pco-tauranga,4,peak_summer,0.1597,all,weekdays,17,21
 pco-tauranga,5,off,0.0415,all,all other times,,
-pco-valley,1,peak_winter,0.2072,"5,6,7,8,9",weekdays,7,11
-pco-valley,2,peak_winter,0.2072,"5,6,7,8,9",weekdays,17,21
+pco-valley,1,peak_winter,0.2072,"4,5,6,7,8,9",weekdays,7,11
+pco-valley,2,peak_winter,0.2072,"4,5,6,7,8,9",weekdays,17,21
 pco-valley,3,peak_summer,0.1972,all,weekdays,7,11
 pco-valley,4,peak_summer,0.1972,all,weekdays,17,21
 pco-valley,5,off,0.0566,all,all other times,,
-pco-ncoro,1,peak_winter,0.1972,"5,6,7,8,9",weekdays,7,11
-pco-ncoro,2,peak_winter,0.1972,"5,6,7,8,9",weekdays,17,21
-pco-ncoro,3,peak_summer,0.1972,all,weekdays,7,11
-pco-ncoro,4,peak_summer,0.1972,all,weekdays,17,21
+pco-ncoro,1,peak_winter,0.1972,"4,5,6,7,8,9",all days,7,11
+pco-ncoro,2,peak_winter,0.1972,"4,5,6,7,8,9",all days,17,21
+pco-ncoro,3,peak_summer,0.1972,all,all days,7,11
+pco-ncoro,4,peak_summer,0.1972,all,all days,17,21
 pco-ncoro,5,off,0.0534,all,all other times,,
 unison-hb,1,peak,0.153,all,weekdays,7,11
 unison-hb,2,peak,0.153,all,weekdays,17,21
@@ -71,8 +71,8 @@ unison-rt,6,off,0,all,all other times,,
 electra,1,peak,0.1675,all,weekdays,7,11
 electra,2,peak,0.1675,all,weekdays,17,21
 electra,3,off,0.0675,all,all other times,,
-well,1,peak,0.1451,"5,6,7,8,9",weekdays,7,11
-well,2,peak,0.1451,"5,6,7,8,9",weekdays,17,21
+well,1,peak,0.1451,"4,5,6,7,8,9",weekdays,7,11
+well,2,peak,0.1451,"4,5,6,7,8,9",weekdays,17,21
 well,3,off,0.0251,all,all other times,,
 orion,1,super_off,0,all,all days,3,5
 orion,2,weekend,0.03636,all,weekends,0,24
