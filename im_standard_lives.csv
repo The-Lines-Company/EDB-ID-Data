@@ -1,0 +1,52 @@
+im_category,im_class,standard_life_yrs,source,verified_against_pdf
+Subtransmission,"66kV, 50kV and 33 kV Lines: Concrete pole",60,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Lines: Wood pole",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Cables: XLPE installed prior to 1985",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Cables: XLPE installed in or after 1985",55,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Cables: PILC",70,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Cables: Gas cables",70,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,"66kV, 50kV and 33 kV Cables: Fluid-filled cables",60,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,Pilot / Communications Circuits,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,Sub-transmission Isolation,35,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Subtransmission,Sub-transmission Surge Arresters (3 phase set),35,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Land,,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Site Development and Buildings,70,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Transformers,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,66/50/33/22/11 kV Indoor Switchgear Cubicle,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,66/50/33 kV Bus Section/Coupler Indoor Switchgear,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,66/50/33/22/11 kV Outdoor Circuit Breakers,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Outdoor Switchgear,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Circuit/Transformer/Feeder/Bus Section/Coupler Protection & Controls - Analog/Electromechanical,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Circuit/Transformer/Feeder/Bus Section/Coupler Protection & Controls - Digital,20,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Outdoor Structure (if not included in category above): Concrete pole,60,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Outdoor Structure (if not included in category above): Wood pole,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Ripple Injection Plant,20,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,"DC Supplies, Batteries and Inverters",20,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Zone substations,Other Items,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution lines,"22/11 kV O/H, single phase or SWER lines: Concrete pole",60,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution lines,"22/11 kV O/H, single phase or SWER lines: Wood pole",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution cables,22/11 kV Cables: XLPE installed prior to 1985,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution cables,22/11 kV Cables: XLPE installed in or after 1985,55,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution cables,22/11 kV Cables: PILC,70,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,"22/11 kV Disconnector 3ph, 2ph (Excl Pole)",35,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,22/11 kV Load Break Switch (Excl Pole),35,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,"22/11 kV Dropout Fuse 3ph, 2ph (Excl Pole)",35,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,22/11 kV Sectionaliser (Excl Pole),40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,22/11 kV Recloser (Excl Pole),40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,Voltage Regulator,55,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,Ring Main Unit – 3 Way,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,Extra Oil Switch,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution switchgear,Extra Fuse Switch,40,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution transformers,"Pole Mounted Single/Two Phase, 22/0.4 and 11/0.4 kV, Bushing Terminations (up to and including 100 kVA)",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution transformers,"Pole Mounted, Three Phase, Bushing Terminations 22/0.4 kV and 11/0.4 kV (up to and including 500 kVA)",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution transformers,"Ground Mounted, 22/0.4 and 11/0.4 kV, Cable Entry (100 kVA to 1,500 kVA)",45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Distribution substations,Distribution substations,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV lines,Concrete pole,60,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV lines,Wood pole,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,XLPE or PVC installed prior to 1985,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,XLPE or PVC installed in or after 1985,55,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,PILC,70,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,Link Pillars,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,LV Overhead / Underground Customer Service Connections,45,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+LV cables,Load Control Relays,30,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no
+Other system fixed assets,SCADA and Comms (Central Facilities and / or wider Network Communications Equipment),15,"EDB IM Determination 2012 (consolidated 23 June 2026), Schedule A Table A.1, pp200-203",no

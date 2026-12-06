@@ -1,0 +1,52 @@
+section,category,sub_category,im_category,im_class,standard_life_yrs,max_probable_life_yrs,mpl_source,note
+9b: Asset Age Profile,All - Capacitor Banks,Capacitors including controls,,,,,,No matching IM class
+9b: Asset Age Profile,All - Load Control,Centralised plant,Zone substations,Ripple Injection Plant,20,,,
+9b: Asset Age Profile,All - Load Control,Relays,LV cables,Load Control Relays,30,,,
+9b: Asset Age Profile,All - Overhead Line,Concrete poles / steel structure,Distribution lines,"22/11 kV O/H, single phase or SWER lines: Concrete pole",60,,,Same life for subtransmission and LV concrete poles
+9b: Asset Age Profile,All - Overhead Line,Wood poles,Distribution lines,"22/11 kV O/H, single phase or SWER lines: Wood pole",45,,,Same life for subtransmission and LV wood poles
+9b: Asset Age Profile,All - Overhead Line,Other pole types,,,,,,No matching IM class
+9b: Asset Age Profile,All - Protection,"Protection relays (electromechanical, solid state and numeric)",Zone substations,Circuit/Transformer/Feeder/Bus Section/Coupler Protection & Controls - Analog/Electromechanical,40,,,"9b does not split relay technology; digital is 20 yrs, so 40 understates life consumed for numeric fleets"
+9b: Asset Age Profile,All - SCADA and communications,SCADA and communications equipment operating as a single system,Other system fixed assets,SCADA and Comms (Central Facilities and / or wider Network Communications Equipment),15,,,
+9b: Asset Age Profile,HV - Distribution Cable,Distribution UG XLPE or PVC,Distribution cables,22/11 kV Cables: XLPE installed in or after 1985,55,,,Pre-1985 XLPE is 45 yrs; 9b does not split by install date and material
+9b: Asset Age Profile,HV - Distribution Cable,Distribution UG PILC,Distribution cables,22/11 kV Cables: PILC,70,,,
+9b: Asset Age Profile,HV - Distribution Cable,Distribution Submarine Cable,,,,,,No matching IM class
+9b: Asset Age Profile,HV - Distribution Line,Distribution OH Open Wire Conductor,Distribution lines,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9)"
+9b: Asset Age Profile,HV - Distribution Line,Distribution OH Aerial Cable Conductor,Distribution lines,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9)"
+9b: Asset Age Profile,HV - Distribution Line,SWER conductor,Distribution lines,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9)"
+9b: Asset Age Profile,HV - Distribution Substations,Ground Mounted Substation Housing,Distribution substations,Distribution substations,45,,,
+9b: Asset Age Profile,HV - Distribution Transformer,Pole Mounted Transformer,Distribution transformers,Pole Mounted (single/two and three phase),45,,,
+9b: Asset Age Profile,HV - Distribution Transformer,Ground Mounted Transformer,Distribution transformers,"Ground Mounted, 22/0.4 and 11/0.4 kV, Cable Entry (100 kVA to 1,500 kVA)",45,,,
+9b: Asset Age Profile,HV - Distribution Transformer,Voltage regulators,Distribution switchgear,Voltage Regulator,55,,,
+9b: Asset Age Profile,HV - Distribution switchgear,3.3/6.6/11/22kV CB (Indoor),Distribution switchgear,Extra Oil Switch,40,,,No indoor distribution CB class; 40 yrs used (distribution switchgear default)
+9b: Asset Age Profile,HV - Distribution switchgear,3.3/6.6/11/22kV CB (pole mounted) - reclosers and sectionalisers,Distribution switchgear,22/11 kV Recloser (Excl Pole),40,,,Sectionaliser also 40
+9b: Asset Age Profile,HV - Distribution switchgear,3.3/6.6/11/22kV Switch (ground mounted) - except RMU,Distribution switchgear,22/11 kV Load Break Switch (Excl Pole),35,,,
+9b: Asset Age Profile,HV - Distribution switchgear,3.3/6.6/11/22kV Switches and fuses (pole mounted),Distribution switchgear,22/11 kV Disconnector / Dropout Fuse (Excl Pole),35,,,
+9b: Asset Age Profile,HV - Distribution switchgear,3.3/6.6/11/22kV RMU,Distribution switchgear,Ring Main Unit – 3 Way,40,,,
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG up to 66kV (XLPE),Subtransmission,"66kV, 50kV and 33 kV Cables: XLPE installed in or after 1985",55,,,Pre-1985 XLPE is 45 yrs
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG up to 66kV (Oil pressurised),Subtransmission,"66kV, 50kV and 33 kV Cables: Fluid-filled cables",60,,,
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG up to 66kV (Gas pressurised),Subtransmission,"66kV, 50kV and 33 kV Cables: Gas cables",70,,,
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG up to 66kV (PILC),Subtransmission,"66kV, 50kV and 33 kV Cables: PILC",70,,,
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG 110kV+ (XLPE),Subtransmission,"66kV, 50kV and 33 kV Cables: XLPE installed in or after 1985",55,,,IM table covers up to 66kV; applied to 110kV+ by analogy
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG 110kV+ (Oil pressurised),Subtransmission,"66kV, 50kV and 33 kV Cables: Fluid-filled cables",60,,,Applied to 110kV+ by analogy
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG 110kV+ (Gas Pressurised),Subtransmission,"66kV, 50kV and 33 kV Cables: Gas cables",70,,,Applied to 110kV+ by analogy
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission UG 110kV+ (PILC),Subtransmission,"66kV, 50kV and 33 kV Cables: PILC",70,,,Applied to 110kV+ by analogy
+9b: Asset Age Profile,HV - Subtransmission Cable,Subtransmission submarine cable,,,,,,No matching IM class
+9b: Asset Age Profile,HV - Subtransmission Line,Subtransmission OH up to 66kV conductor,Subtransmission,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9)"
+9b: Asset Age Profile,HV - Subtransmission Line,Subtransmission OH 110kV+ conductor,Subtransmission,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9); applied to 110kV+ by analogy"
+9b: Asset Age Profile,HV - Zone Substation Transformer,Zone Substation Transformers,Zone substations,Transformers,45,,,
+9b: Asset Age Profile,HV - Zone substation Buildings,Zone substations up to 66kV,Zone substations,Site Development and Buildings,70,,,
+9b: Asset Age Profile,HV - Zone substation Buildings,Zone substations 110kV+,Zone substations,Site Development and Buildings,70,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,50/66/110kV CB (Indoor),Zone substations,66/50/33/22/11 kV Indoor Switchgear Cubicle,45,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,50/66/110kV CB (Outdoor),Zone substations,66/50/33/22/11 kV Outdoor Circuit Breakers,40,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,33kV Switch (Ground Mounted),Zone substations,Outdoor Switchgear,40,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,33kV Switch (Pole Mounted),Zone substations,Outdoor Switchgear,40,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,33kV RMU,Distribution switchgear,Ring Main Unit – 3 Way,40,,,No zone substation RMU class
+9b: Asset Age Profile,HV - Zone substation switchgear,22/33kV CB (Indoor),Zone substations,66/50/33/22/11 kV Indoor Switchgear Cubicle,45,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,22/33kV CB (Outdoor),Zone substations,66/50/33/22/11 kV Outdoor Circuit Breakers,40,,,
+9b: Asset Age Profile,HV - Zone substation switchgear,3.3/6.6/11/22kV CB (ground mounted),Zone substations,66/50/33/22/11 kV Indoor Switchgear Cubicle,45,,,Assumes ground-mounted CBs are indoor cubicles
+9b: Asset Age Profile,HV - Zone substation switchgear,3.3/6.6/11/22kV CB (pole mounted),Zone substations,66/50/33/22/11 kV Outdoor Circuit Breakers,40,,,
+9b: Asset Age Profile,LV - Connections,OH/UG consumer service connections,LV cables,LV Overhead / Underground Customer Service Connections,45,,,
+9b: Asset Age Profile,LV - LV Cable,LV UG Cable,LV cables,XLPE or PVC installed in or after 1985,55,,,"Pre-1985 is 45, PILC 70; 9b does not split"
+9b: Asset Age Profile,LV - LV Line,LV OH Conductor,LV lines,pole-mix weighted,pole_mix,,,"Pole-mix weighted: IM lives are by pole type (concrete 60, wood 45), not conductor; weight by the EDB's 9b concrete/wood pole counts (TLC DY2025 = 55.9)"
+9b: Asset Age Profile,LV - LV Street lighting,LV OH/UG Streetlight circuit,,,,,,No matching IM class
+9b: Asset Age Profile,All - Civils,Cable Tunnels,,,,,,No matching IM class
