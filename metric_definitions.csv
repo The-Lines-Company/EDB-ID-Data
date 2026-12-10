@@ -21,8 +21,8 @@ roi_vanilla,ROI comparable to vanilla WACC,Financial,proportion,disclosed,2(i) |
 opex,Operational expenditure,Opex,$000,disclosed,6b(i) | Operational expenditure |  | Operational expenditure
 opex_network,Network opex,Opex,$000,disclosed,6b(i) | Network opex |  | Network opex
 opex_nonnetwork,Non-network opex,Opex,$000,disclosed,6b(i) | Non-network opex |  | Non-network opex
-opex_sie,Service interruptions and emergencies,Opex,$000,disclosed,6b(i) | Network opex |  | Service interruptions and emergencies
-opex_veg,Vegetation management,Opex,$000,disclosed,6b(i) | Network opex |  | Vegetation management
+opex_sie,Service interruptions and emergencies,Opex,$000,disclosed,6b(i) | Network opex |  | Total service interruptions and emergencies
+opex_veg,Vegetation management,Opex,$000,disclosed,6b(i) | Network opex |  | Total vegetation management
 opex_rcmi,Routine and corrective maintenance and inspection,Opex,$000,disclosed,6b(i) | Network opex |  | Routine and corrective maintenance and inspection
 opex_arr,Asset replacement and renewal (opex),Opex,$000,disclosed,6b(i) | Network opex |  | Asset replacement and renewal
 opex_sons,System operations and network support,Opex,$000,disclosed,6b(i) | Non-network opex |  | System operations and network support
