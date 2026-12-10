@@ -1,0 +1,74 @@
+name: Stats NZ price indices update
+
+# Weekly check of Stats NZ's release CSV files for CPI, LCI, PPI and CGPI.
+# If anything changed: open a pull request (the record) and merge it straight away.
+# The update script stops before writing if a series is missing or a published value moves by more than 2%.
+on:
+  schedule:
+    # Mondays 16:43 UTC = Tuesday early morning NZ time, before the ComCom check
+    - cron: "43 16 * * 1"
+  push:
+    branches: [main, price-indices-auto]
+    paths: [".github/scripts/update_price_indices.py", ".github/scripts/run_price_indices.py", ".github/workflows/price-indices-update.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: price-indices-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Fetch and check indices
+        env:
+          PR_BODY: ${{ runner.temp }}/pr_body.md
+        run: python .github/scripts/run_price_indices.py
+
+      - name: Job summary
+        if: always()
+        run: cat "${{ runner.temp }}/pr_body.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save error report on a test branch
+        if: failure() && github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git add -f price_indices/last_run_error.md && git commit -q -m "Price indices test run error" && git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Commit, open and merge pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ runner.temp }}/pr_body.md
+        run: |
+          git add -A price_indices dashboard/price_indices_march.csv cgpi_quarterly*.csv
+          if git diff --cached --quiet; then echo "No change in any index." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          TITLE="Stats NZ price indices update $(date -u +%Y-%m-%d)"
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            # Test run on a working branch: commit the output there for review, no PR
+            git commit -q -m "$TITLE (test run)" && git push origin "HEAD:${GITHUB_REF_NAME}"; exit 0
+          fi
+          BRANCH="price-indices-$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git checkout -b "$BRANCH"
+          git commit -q -m "$TITLE" -m "Automated update from Stats NZ release CSV files."
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$PR_BODY"
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but could not be merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "Merged $BRANCH into main." | tee -a "$GITHUB_STEP_SUMMARY"
