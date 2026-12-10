@@ -9,7 +9,7 @@ on:
     - cron: "43 16 * * 1"
   push:
     branches: [main, price-indices-auto]
-    paths: [".github/scripts/update_price_indices.py", ".github/workflows/price-indices-update.yml"]
+    paths: [".github/scripts/update_price_indices.py", ".github/scripts/run_price_indices.py", ".github/workflows/price-indices-update.yml"]
   workflow_dispatch:
 
 permissions:
@@ -37,11 +37,18 @@ jobs:
       - name: Fetch and check indices
         env:
           PR_BODY: ${{ runner.temp }}/pr_body.md
-        run: python .github/scripts/update_price_indices.py
+        run: python .github/scripts/run_price_indices.py
 
       - name: Job summary
         if: always()
         run: cat "${{ runner.temp }}/pr_body.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save error report on a test branch
+        if: failure() && github.ref_name != 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git add -f price_indices/last_run_error.md && git commit -q -m "Price indices test run error" && git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Commit, open and merge pull request
         env:
