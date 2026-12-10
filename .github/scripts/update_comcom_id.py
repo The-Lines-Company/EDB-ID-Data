@@ -201,7 +201,7 @@ if res.returncode != 0:
 out(f"## ComCom EDB ID release {new_date}" + (" (re-issued under the same file name)" if reissue else ""))
 out()
 out(f"Automated update from ComCom's [information disclosure page]({PAGE}). "
-    "Review before merging; nothing reaches main until this PR is merged.")
+    "Merged automatically by the workflow once its checks pass; this PR is the record of the change.")
 out()
 out("### Files")
 out(f"- `{new_path}` ({len(data) / 1e6:.1f} MB, {new_p['rows']:,} rows, SHA-256 `{sha[:16]}...`), "

@@ -1,8 +1,9 @@
 name: ComCom ID data update
 
 # Weekly check for a new consolidated EDB ID dataset on ComCom's website.
-# If one is found: download it, rebuild the metric library, and open a pull
-# request for review. Never commits to main. Can also be run by hand.
+# If one is found: download it, rebuild the metric library and dashboard data,
+# open a pull request (kept as the audit trail) and merge it straight away.
+# The update script stops before the PR if any of its checks fail. Can also be run by hand.
 on:
   schedule:
     # Mondays 17:37 UTC = Tuesday early morning NZ time
@@ -66,3 +67,7 @@ jobs:
             --title "$TITLE" \
             --body-file "$PR_BODY" \
           || { echo "Could not open the PR automatically. Branch $BRANCH is pushed; open a PR from it by hand, or enable 'Allow GitHub Actions to create and approve pull requests' in the organisation and repository Actions settings." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          # Merge automatically (agreed Dec 2026). If the merge is refused, the PR stays open for a manual merge.
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but could not be merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "Merged $BRANCH into main." | tee -a "$GITHUB_STEP_SUMMARY"
