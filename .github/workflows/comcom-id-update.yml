@@ -1,0 +1,61 @@
+name: ComCom ID data update
+
+# Weekly check for a new consolidated EDB ID dataset on ComCom's website.
+# If one is found: download it, rebuild the metric library, and open a pull
+# request for review. Never commits to main. Can also be run by hand.
+on:
+  schedule:
+    # Mondays 17:37 UTC = Tuesday early morning NZ time
+    - cron: "37 17 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: comcom-id-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install duckdb pandas numpy requests
+
+      - name: Check ComCom and stage any update
+        id: check
+        env:
+          PR_BODY: ${{ runner.temp }}/pr_body.md
+        run: python .github/scripts/update_comcom_id.py
+
+      - name: Open pull request
+        if: steps.check.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.check.outputs.date }}
+          PR_BODY: ${{ runner.temp }}/pr_body.md
+        run: |
+          BRANCH="comcom-id-${DATE}"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "Branch $BRANCH already exists (an update PR for this release is already open or was closed). Nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "ComCom EDB ID data release ${DATE}" -m "Automated update: new consolidated dataset, data dictionary, version history and rebuilt metric library."
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "ComCom EDB ID data release ${DATE}" \
+            --body-file "$PR_BODY" \
+          || { echo "Could not open the PR automatically. Branch $BRANCH is pushed; open a PR from it by hand, or enable 'Allow GitHub Actions to create and approve pull requests' in the organisation and repository Actions settings." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
