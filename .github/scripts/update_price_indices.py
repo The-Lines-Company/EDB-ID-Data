@@ -47,14 +47,17 @@ def files_for(pat):
         fs = {url: d.content.decode("utf-8-sig", "replace")}
     cache[pat] = (url, fs); return cache[pat]
 
+def num(v):
+    try: return float(v)
+    except (TypeError, ValueError): return None  # 'NA', blanks and suppressed values
 rows, sources = [], {}
 for ref, (pat, desc) in SERIES.items():
     url, fs = files_for(pat); got = 0
     for n, t in fs.items():
         if ref not in t: continue
         for r in csv.DictReader(io.StringIO(t)):
-            if r.get("Series_reference") == ref and r.get("Data_value") not in (None, ""):
-                rows.append((ref, desc, r["Period"], float(r["Data_value"]))); got += 1
+            if r.get("Series_reference") == ref and num(r.get("Data_value")) is not None:
+                rows.append((ref, desc, r["Period"], num(r["Data_value"]))); got += 1
     if not got: fail(f"series {ref} ({desc}) not found in {url}")
     sources[ref] = url
 url, fs = files_for("business-price-indexes")
@@ -62,9 +65,9 @@ for n, t in fs.items():
     for r in csv.DictReader(io.StringIO(t)):
         title = " ".join(v for k, v in r.items() if k and k.startswith("Series_title") and v)
         for name in LOWER:
-            if name.lower() in title.lower() and r.get("Series_reference", "").startswith("CEPQ") and r.get("Data_value"):
+            if name.lower() in title.lower() and r.get("Series_reference", "").startswith("CEPQ") and num(r.get("Data_value")) is not None:
                 LOWER[name] = r["Series_reference"]
-                rows.append((r["Series_reference"], f"CGPI {name} (Sept 2022 qtr = 1000)", r["Period"], float(r["Data_value"])))
+                rows.append((r["Series_reference"], f"CGPI {name} (Sept 2022 qtr = 1000)", r["Period"], num(r["Data_value"])))
 
 def q(p):  # 2026.03 -> 2026Q1
     y, m = p.split("."); return f"{y}Q{int(m)//3}"
