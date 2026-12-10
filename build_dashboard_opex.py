@@ -35,6 +35,8 @@ d["yr"] = d.yr.astype(int)
 d = d[d.yr >= 2013].dropna(subset=["opex_total"])
 d["icp_density"] = (d.icps / d.circuit_km).round(3)
 d.insert(0, "key", d.edb + "|" + d.yr.astype(str))
+num = d.select_dtypes("number").columns.drop("yr")
+d[num] = d[num].round(4)
 d.sort_values(["edb", "yr"]).to_csv(f"{out}/edb_opex_id.csv", index=False)
 
 # CPI4: one value per disclosure year (the same for every EDB). Take the most common value and count

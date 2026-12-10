@@ -189,6 +189,14 @@ with tempfile.TemporaryDirectory() as tmp:
     audit = pd.read_csv(os.path.join(tmp, "build_audit.csv"))
 new_wide = pd.read_csv("edb_metrics_wide.csv")
 
+# 4b. Rebuild the opex benchmarking dashboard's data files (dashboard/), from the new parquet
+#     and the metric library just rebuilt. A scheduled task uploads them to the dashboard after merge.
+os.makedirs("dashboard", exist_ok=True)
+res = subprocess.run([sys.executable, "build_dashboard_opex.py", new_path, "edb_metrics_wide.csv", "dashboard"],
+                     capture_output=True, text=True)
+if res.returncode != 0:
+    fail("build_dashboard_opex.py failed:\n```\n" + res.stderr[-3000:] + "\n```")
+
 # 5. Report
 out(f"## ComCom EDB ID release {new_date}" + (" (re-issued under the same file name)" if reissue else ""))
 out()
@@ -201,6 +209,8 @@ out(f"- `{new_path}` ({len(data) / 1e6:.1f} MB, {new_p['rows']:,} rows, SHA-256 
 for kind, url in json_files.items():
     out(f"- `{kind}.json` from {url}")
 out("- `edb_metrics_wide.csv` and `metric_definitions.csv` rebuilt with `build_metrics.py`")
+out("- `dashboard/edb_opex_id.csv` and `dashboard/id_cpi4.csv` rebuilt with `build_dashboard_opex.py` "
+    "(uploaded to the opex benchmarking dashboard by a weekly scheduled task once this PR is merged)")
 out()
 
 out("### Rows by disclosure year (last five)")
