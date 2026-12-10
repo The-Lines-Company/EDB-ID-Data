@@ -26,7 +26,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import duckdb
 import pandas as pd
@@ -75,8 +75,21 @@ def fail(msg):
     sys.exit(1)
 
 
+ALLOWED_HOSTS = {"comcom.govt.nz", "www.comcom.govt.nz"}
+
+
+def check_host(url):
+    """Only ever download from ComCom over HTTPS, including after redirects."""
+    u = urlparse(url)
+    if u.scheme != "https" or (u.hostname or "").lower() not in ALLOWED_HOSTS:
+        fail(f"refusing to download from {url} (only https://comcom.govt.nz is allowed)")
+
+
 def get(url, timeout=120):
+    check_host(url)
     r = requests.get(url, headers=HEADERS, timeout=timeout)
+    for hop in [*r.history, r]:
+        check_host(hop.url)
     if r.status_code != 200:
         fail(f"HTTP {r.status_code} from {url}")
     return r
@@ -145,7 +158,7 @@ if reissue:
         set_output(new="false")
         write_summary()
         sys.exit(0)
-set_output(sha=sha[:8], reissue=str(reissue).lower())
+set_output(sha=sha[:8], sha256=sha, reissue=str(reissue).lower())
 
 # 3. Profile the held file, then put the new one in place
 old_p = profile(old_path) if old_path else None
