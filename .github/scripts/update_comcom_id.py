@@ -2,12 +2,13 @@
 stage an update in the working tree for the workflow to raise as a pull request.
 
 Run from the repo root. Writes:
-- GITHUB_OUTPUT: new=true|false, date=<YYYY-MM-DD>
+- GITHUB_OUTPUT: new=true|false, date=<YYYY-MM-DD>, sha=<first 8 of SHA-256>, reissue=true|false
 - pr_body.md (outside the repo, path from PR_BODY env) describing the release
 - the job summary (same text as the PR body, or a one-line 'no new release')
 
 When a newer file exists it:
-1. downloads EDB_ID_Full_<date>.parquet, EDB_ID_Data_Dictionary.json and
+1. downloads EDB_ID_Full_<date>.parquet (newer date, or the same date with a
+   different SHA-256, i.e. a re-issue), EDB_ID_Data_Dictionary.json and
    EDB_ID_Version_History.json to the repo root
 2. removes the older EDB_ID_Full_*.parquet
 3. rebuilds the metric library with build_metrics.py and copies
@@ -120,20 +121,39 @@ old_path = held[-1] if held else None
 old_date = file_date(old_path) if old_path else None
 
 set_output(date=new_date)
-if old_date and new_date <= old_date:
+if old_date and new_date < old_date:
     out(f"No new ComCom EDB ID release. Newest on ComCom is {new_date}; repo holds {old_date}.")
     set_output(new="false")
     write_summary()
     sys.exit(0)
 
-# 2. Download
+# 2. Download and compare checksums. ComCom can re-issue a release under the
+# same file name (e.g. adding tables later), so a same-date file is compared
+# by SHA-256 against the copy held in the repo.
 new_path = f"EDB_ID_Full_{new_date}.parquet"
 data = get(new_url, timeout=300).content
 if not data.startswith(b"PAR1"):
     fail(f"{new_url} did not return a parquet file")
+sha = hashlib.sha256(data).hexdigest()
+reissue = old_date == new_date
+if reissue:
+    with open(old_path, "rb") as fh:
+        old_sha = hashlib.sha256(fh.read()).hexdigest()
+    if old_sha == sha:
+        out(f"No new ComCom EDB ID release. Repo holds {old_path}, identical to ComCom's copy "
+            f"(SHA-256 {sha[:16]}...).")
+        set_output(new="false")
+        write_summary()
+        sys.exit(0)
+set_output(sha=sha[:8], reissue=str(reissue).lower())
+
+# 3. Profile the held file, then put the new one in place
+old_p = profile(old_path) if old_path else None
+for p in held:
+    os.remove(p)
 with open(new_path, "wb") as fh:
     fh.write(data)
-sha = hashlib.sha256(data).hexdigest()
+new_p = profile(new_path)
 
 json_files = {}
 for href, kind in JSON_RE.findall(html):
@@ -142,13 +162,6 @@ for href, kind in JSON_RE.findall(html):
     with open(f"{kind}.json", "wb") as fh:
         fh.write(j.content)
     json_files[kind] = url
-
-# 3. Profile old and new before removing the old file
-new_p = profile(new_path)
-old_p = profile(old_path) if old_path else None
-for p in held:
-    if p != new_path:
-        os.remove(p)
 
 # 4. Rebuild the metric library
 old_wide = pd.read_csv("edb_metrics_wide.csv") if os.path.exists("edb_metrics_wide.csv") else None
@@ -164,14 +177,14 @@ with tempfile.TemporaryDirectory() as tmp:
 new_wide = pd.read_csv("edb_metrics_wide.csv")
 
 # 5. Report
-out(f"## ComCom EDB ID release {new_date}")
+out(f"## ComCom EDB ID release {new_date}" + (" (re-issued under the same file name)" if reissue else ""))
 out()
 out(f"Automated update from ComCom's [information disclosure page]({PAGE}). "
     "Review before merging; nothing reaches main until this PR is merged.")
 out()
 out("### Files")
 out(f"- `{new_path}` ({len(data) / 1e6:.1f} MB, {new_p['rows']:,} rows, SHA-256 `{sha[:16]}...`), "
-    f"replacing `{old_path or 'none'}`")
+    f"replacing `{old_path or 'none'}`" + (" (same name, different contents)" if reissue else ""))
 for kind, url in json_files.items():
     out(f"- `{kind}.json` from {url}")
 out("- `edb_metrics_wide.csv` and `metric_definitions.csv` rebuilt with `build_metrics.py`")
