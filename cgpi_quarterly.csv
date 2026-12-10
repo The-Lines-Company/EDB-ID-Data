@@ -1,5 +1,12 @@
 "Price Index published level of capital goods (Base: September quar 2022 = 1000) (Qrtly-Mar/Jun/Sep/Dec)",""
 "","Energy Generation, Transmission, and Distribution Works"
+"1991Q2",314.357388
+"1991Q3",314.183098
+"1991Q4",313.338667
+"1992Q1",320.620937
+"1992Q2",315.605124
+"1992Q3",318.946529
+"1992Q4",318.896562
 "1993Q1",321.914546
 "1993Q2",317.886078
 "1993Q3",316.373967
@@ -135,32 +142,4 @@
 "2026Q1",1084.000000
 "2026Q2",1097.000000
 "2026Q3",1113.000000
-"Table information:"
-"Units:"
-"Index, Magnitude = Units"
-""
-"Footnotes:"
-" "
-"Symbols:"
-".. figure not available"
-"C: Confidential"
-"E: Early Estimate"
-"P: Provisional"
-"R: Revised"
-"S: Suppressed"
-""
-"Status flags are not displayed"
-""
-"Table reference: "
-"CEP012AA"
-""
-"Last updated:"
-"18 November 2026 10:45am"
-""
-"Source: Statistics New Zealand"
-"Contact: Information Centre"
-"Telephone: 0508 525 525"
-"Email:info@stats.govt.nz"
-""
-""
-""
+"Source: Stats NZ release CSV files, series CEPQ.S611031E"
