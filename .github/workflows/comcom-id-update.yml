@@ -22,14 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install duckdb pandas numpy requests
+        # Exact versions with hashes; regenerate with
+        # uv pip compile <in> --python-version 3.12 --generate-hashes
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
 
       - name: Check ComCom and stage any update
         id: check
@@ -43,6 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DATE: ${{ steps.check.outputs.date }}
           SHA: ${{ steps.check.outputs.sha }}
+          SHA256: ${{ steps.check.outputs.sha256 }}
           REISSUE: ${{ steps.check.outputs.reissue }}
           PR_BODY: ${{ runner.temp }}/pr_body.md
         run: |
@@ -57,7 +60,7 @@ jobs:
           git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add -A
-          git commit -m "$TITLE" -m "Automated update: new consolidated dataset, data dictionary, version history and rebuilt metric library."
+          git commit -m "$TITLE" -m "Automated update: new consolidated dataset, data dictionary, version history and rebuilt metric library." -m "EDB_ID_Full_${DATE}.parquet SHA-256: ${SHA256}"
           git push -u origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" \
             --title "$TITLE" \
