@@ -5,7 +5,7 @@ Each dataset is found by exact title (so layer IDs never need hard-coding),
 exported through the Koordinates exports API, and stored as:
 - boundaries: SA1 2023 generalised polygons as a GeoPackage (EPSG:2193)
 - census tables: Parquet with the geometry column dropped (the SA1 code joins
-  them to the boundaries), plus each dataset's lookup table attachments (CSV)
+  them to the boundaries), plus each dataset's lookup table (CSV, taken from the export zip)
 - manifest.csv: title, layer ID, file, SHA-256, rows, columns, retrieval date
 
 Needs STATSNZ_DATAFINDER_KEY in the environment; the key is never printed or
@@ -126,16 +126,6 @@ def export(layer_id, fmt):
     return get(job["download_url"], timeout=600).content
 
 
-def attachments(layer_id):
-    r = get(f"{API}/layers/{layer_id}/attachments/")
-    for a in r.json():
-        name = a.get("name") or a.get("document", {}).get("title", "attachment")
-        doc = a.get("document", {})
-        url = doc.get("download_url") or a.get("url_download") or doc.get("url")
-        if url and (name.lower().endswith(".csv") or "lookup" in name.lower()):
-            yield name if name.lower().endswith(".csv") else f"{name}.csv", get(url).content
-
-
 def sha(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -186,9 +176,11 @@ def main():
     for title, stem in TABLES:
         lid = find_layer(title)
         z = zipfile.ZipFile(io.BytesIO(export(lid, "text/csv")))
-        csvs = [n for n in z.namelist() if n.lower().endswith(".csv")]
+        names = z.namelist()
+        lookups = [n for n in names if n.lower().endswith(".csv") and "lookup" in n.lower()]
+        csvs = [n for n in names if n.lower().endswith(".csv") and n not in lookups]
         if len(csvs) != 1:
-            fail(f"{title}: export had {len(csvs)} CSV files: {z.namelist()}")
+            fail(f"{title}: expected one data CSV in the export, found {len(csvs)}: {names}")
         with tempfile.TemporaryDirectory() as td:
             src = z.extract(csvs[0], td)
             dest = os.path.join(OUT, f"{stem}.parquet")
@@ -203,11 +195,11 @@ def main():
             fail(f"{dest} is over the 95 MB limit")
         rows.append(dict(title=title, layer_id=lid, file=dest, sha256=sha(dest), rows=n,
                          columns=len(keep), retrieved=today))
-        for aname, data in attachments(lid):
-            adest = os.path.join(OUT, "lookups", aname.replace("/", "_"))
+        for lname in lookups:
+            adest = os.path.join(OUT, "lookups", os.path.basename(lname))
             os.makedirs(os.path.dirname(adest), exist_ok=True)
             with open(adest, "wb") as fh:
-                fh.write(data)
+                fh.write(z.read(lname))
             rows.append(dict(title=f"{title} (lookup)", layer_id=lid, file=adest,
                              sha256=sha(adest), rows="", columns="", retrieved=today))
 
