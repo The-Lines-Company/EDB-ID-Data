@@ -1,0 +1,54 @@
+name: MBIE MTAGDP fetch
+
+# Monthly check for a new release of MBIE's Modelled Territorial Authority GDP
+# (usually published a few months after Stats NZ's March regional GDP release).
+# A new or changed file is stored in community/mtagdp/ through a pull request
+# that is merged straight away. Can also be run by hand.
+on:
+  schedule:
+    - cron: "17 18 9 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mtagdp-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Fetch MTAGDP
+        id: fetch
+        run: python .github/scripts/fetch_mtagdp.py
+
+      - name: Open and merge pull request
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="mtagdp-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add community/mtagdp
+          git commit -m "MBIE MTAGDP data $(date -u +%Y-%m-%d)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "MBIE MTAGDP data $(date -u +%Y-%m-%d)" \
+            --body "Fetched by the MBIE MTAGDP fetch workflow. Source: Ministry of Business, Innovation and Employment, Modelled Territorial Authority GDP (experimental), CC BY 4.0." \
+          || { echo "Could not open the PR; branch $BRANCH is pushed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but not merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
