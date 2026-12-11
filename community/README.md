@@ -1,0 +1,27 @@
+# Community and socioeconomic data
+
+Socioeconomic data for comparing the communities EDBs serve (deprivation,
+income, tenure, heating, dwelling condition, population).
+
+## census2023/
+
+2023 Census data from Stats NZ Datafinder, by statistical area 1 (SA1). SA1 is
+the smallest geography 2023 Census data is published for (there is no
+meshblock-level release).
+
+- `sa1_2023_generalised.gpkg`: SA1 2023 boundaries (generalised, EPSG:2193)
+- `dwellings_sa1.parquet`, `households_sa1.parquet`,
+  `individuals_sa1_part1.parquet`, `individuals_sa1_part2.parquet`,
+  `families_sa1.parquet`: the "2023 Census totals by topic" datasets by SA1,
+  with the geometry column removed (join on the SA1 code). Values are kept as
+  text exactly as published, including Stats NZ's confidentiality codes.
+- `lookups/`: Stats NZ's lookup tables explaining each column code
+- `manifest.csv`: title, Datafinder layer ID, SHA-256, rows, columns, date
+
+Fetched by the `Stats NZ 2023 Census (SA1) fetch` workflow, run by hand from
+the Actions tab (needs the `STATSNZ_DATAFINDER_KEY` secret).
+
+Source: Stats NZ, licensed under CC BY 4.0.
+
+The SA1-to-EDB concordance is built from ENA network boundaries and is kept in
+the private EDB-Licensed-Data repo until ENA agrees to publication.
