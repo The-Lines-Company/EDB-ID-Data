@@ -1,12 +1,18 @@
 name: Stats NZ 2023 Census (SA1) fetch
 
 # Run by hand from the Actions tab. Downloads the 2023 Census SA1 datasets
-# (dwellings, households, individuals parts 1 and 2, families) and the SA1 2023
+# (dwellings, households, individuals parts 1 and 2, families), the Geographic
+# Areas Table 2023 (meshblock to SA1, SA2, ward, council, urban/rural) and the SA1 2023
 # generalised boundaries from Stats NZ Datafinder into community/census2023/.
 # Census data changes rarely, so there is no schedule.
 # Needs the STATSNZ_DATAFINDER_KEY repository secret.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these datasets (comma-separated stems, e.g. geographic_areas_2023 or sa1_boundaries). Leave blank for all."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -35,6 +41,7 @@ jobs:
         id: fetch
         env:
           STATSNZ_DATAFINDER_KEY: ${{ secrets.STATSNZ_DATAFINDER_KEY }}
+          ONLY: ${{ inputs.only }}
         run: python .github/scripts/fetch_statsnz_census.py
 
       - name: Open and merge pull request

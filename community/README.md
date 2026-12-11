@@ -15,11 +15,15 @@ meshblock-level release).
   `families_sa1.parquet`: the "2023 Census totals by topic" datasets by SA1,
   with the geometry column removed (join on the SA1 code). Values are kept as
   text exactly as published, including Stats NZ's confidentiality codes.
+- `geographic_areas_2023.parquet`: Stats NZ's Geographic Areas Table 2023, one row per
+  meshblock with its SA1, SA2, ward, territorial authority, regional council and
+  urban/rural codes and names. Used to split SA1-based measures by council.
 - `lookups/`: Stats NZ's lookup tables explaining each column code
 - `manifest.csv`: title, Datafinder layer ID, SHA-256, rows, columns, date
 
 Fetched by the `Stats NZ 2023 Census (SA1) fetch` workflow, run by hand from
-the Actions tab (needs the `STATSNZ_DATAFINDER_KEY` secret).
+the Actions tab (needs the `STATSNZ_DATAFINDER_KEY` secret). The `only` input
+fetches just the named datasets, so the large boundary file isn't re-downloaded.
 
 Source: Stats NZ, licensed under CC BY 4.0.
 
