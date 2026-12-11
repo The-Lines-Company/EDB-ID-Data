@@ -2,13 +2,17 @@
 
 ## comcom/
 
-EDB network boundary and zone substation layers, as disclosed by EDBs under
+Zone substation supply areas (polygons, with feeders and voltages) and
+substation points, as disclosed by EDBs under
 Information Disclosure (introduced by the 2024 targeted ID review) and
 published by the Commerce Commission as one GeoPackage per disclosure year on
 the [Information disclosed by electricity distributors](https://www.comcom.govt.nz/regulated-industries/electricity-lines/electricity-distributor-performance-and-data/information-disclosed-by-electricity-distributors/)
 page (Geospatial heading). ComCom's online
 [zone substation map](https://www.comcom.govt.nz/regulated-industries/electricity-lines/electricity-distributor-performance-and-data/zone-substation-map-for-electricity-distributors/)
-shows the same data, simplified to 100 m.
+shows the same data, simplified to 100 m. The file has no separate network
+boundary layer, and supply areas cover only part of some EDBs' territory, so
+network outlines come from ENA's boundary layer (held privately in
+EDB-Licensed-Data).
 
 - `EDB_ID_zone_substations_<YYYY-MM-DD>.gpkg`: the file as downloaded, renamed
   to a zero-padded date. Earlier years are kept because boundaries can change.

@@ -1,0 +1,57 @@
+name: Stats NZ 2023 Census (SA1) fetch
+
+# Run by hand from the Actions tab. Downloads the 2023 Census SA1 datasets
+# (dwellings, households, individuals parts 1 and 2, families) and the SA1 2023
+# generalised boundaries from Stats NZ Datafinder into community/census2023/.
+# Census data changes rarely, so there is no schedule.
+# Needs the STATSNZ_DATAFINDER_KEY repository secret.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: statsnz-census-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # Same pinned, hashed set as the ComCom ID update (requests and duckdb are used)
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Fetch from Datafinder
+        id: fetch
+        env:
+          STATSNZ_DATAFINDER_KEY: ${{ secrets.STATSNZ_DATAFINDER_KEY }}
+        run: python .github/scripts/fetch_statsnz_census.py
+
+      - name: Open and merge pull request
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="statsnz-census-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add community/census2023
+          git commit -m "Stats NZ 2023 Census SA1 data $(date -u +%Y-%m-%d)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Stats NZ 2023 Census SA1 data $(date -u +%Y-%m-%d)" \
+            --body "Fetched by the Stats NZ 2023 Census (SA1) fetch workflow. See the run summary and community/census2023/manifest.csv. Source: Stats NZ, CC BY 4.0." \
+          || { echo "Could not open the PR; branch $BRANCH is pushed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but not merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
