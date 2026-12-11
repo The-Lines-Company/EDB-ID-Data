@@ -3,6 +3,18 @@
 Socioeconomic data for comparing the communities EDBs serve (deprivation,
 income, tenure, heating, dwelling condition, population).
 
+## council_community_measures.csv
+
+Community and socioeconomic measures for each district council (67 councils
+plus a New Zealand row): population, age, tenure, rent, heating, damp and mould,
+household income, occupancy and dwelling growth. Every household in a council is
+included, whichever network serves it, so no network boundaries are involved.
+Built by `community/build_council_measures.py` from the files in `census2023/`.
+NZDep2023 columns are left out here because the University of Otago states no
+licence for republishing; they are in the private repo's version.
+
+Source: Stats NZ 2023 Census, licensed CC BY 4.0.
+
 ## census2023/
 
 2023 Census data from Stats NZ Datafinder, by statistical area 1 (SA1). SA1 is
