@@ -15,6 +15,17 @@ licence for republishing; they are in the private repo's version.
 
 Source: Stats NZ 2023 Census, licensed CC BY 4.0.
 
+## council_gdp.csv and mtagdp/
+
+GDP by district council from MBIE's Modelled Territorial Authority GDP
+(`mtagdp/`, fetched monthly by the `MBIE MTAGDP fetch` workflow): latest-year
+total GDP ($m, nominal), population, GDP per capita, five-year compound growth
+and industry shares of GDP. Built by `community/build_council_gdp.py`. MTAGDP is
+experimental and indicative only, and small districts can move a lot with one
+large employer.
+
+Source: Ministry of Business, Innovation and Employment, licensed CC BY 4.0.
+
 ## census2023/
 
 2023 Census data from Stats NZ Datafinder, by statistical area 1 (SA1). SA1 is
