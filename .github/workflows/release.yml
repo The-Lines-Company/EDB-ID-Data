@@ -1,0 +1,74 @@
+name: Prepare data release
+
+# Run by hand from the Actions tab when the data is ready to approve.
+# Runs the release checks (stops on any error), bundles the dashboard-ready
+# files, compares them with the last approved release and creates a DRAFT
+# GitHub release with the notes, checks report and data bundle.
+# Approval = publishing the draft on GitHub. Approved pages use only published
+# releases; working pages keep reading main.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release name, eg v2026.12.12 (blank = today's date)"
+        required: false
+        default: ""
+      notes:
+        description: "What this release is for (shown at the top of the notes)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Run checks
+        run: python release/checks.py --report "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/checks.json"
+
+      - name: Fetch last approved release manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view --json tagName >/dev/null 2>&1; then
+            gh release download --pattern manifest.json --dir "$RUNNER_TEMP/prev" && echo "Found previous release"
+          else
+            echo "No approved release yet"
+          fi
+
+      - name: Build and create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_IN: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          VERSION="${VERSION_IN:-v$(date -u +%Y.%m.%d)}"
+          if ! [[ "$VERSION" =~ ^v[0-9A-Za-z._-]+$ ]]; then echo "Bad version name: $VERSION"; exit 1; fi
+          BASE="$VERSION"; N=2
+          while git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null || gh release view "$VERSION" >/dev/null 2>&1; do
+            VERSION="$BASE-$N"; N=$((N+1))
+          done
+          python release/build_release.py --version "$VERSION" --out dist \
+            --previous "$RUNNER_TEMP/prev/manifest.json" --checks "$RUNNER_TEMP/report.md" --notes "$NOTES"
+          gh release create "$VERSION" --draft --target "$GITHUB_SHA" \
+            --title "Data release $VERSION" --notes-file dist/release_notes.md \
+            dist/manifest.json dist/*-data.zip "$RUNNER_TEMP/checks.json"
+          echo "Draft release $VERSION created. Review and publish it to approve." | tee -a "$GITHUB_STEP_SUMMARY"

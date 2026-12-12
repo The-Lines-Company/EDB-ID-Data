@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+release_report.md
+release_checks.json
+dist/
