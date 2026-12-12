@@ -53,6 +53,20 @@ TABLES = [
         "ranges": {"total_gross": (300, 8000), "cents_per_kwh_gross": (3, 100), "fixed_share": (0, 1)},
     },
     {
+        "file": "annual_reports/ownership.csv",
+        "columns": ["edb_id_name", "owner_name", "owner_type", "share_pct", "period_from", "period_to", "source_url"],
+        "unique": ["edb_id_name", "owner_name", "period_from"],
+        "not_null": ["edb_id_name", "owner_name", "owner_type", "share_pct"],
+        "ranges": {"share_pct": PCT},
+    },
+    {
+        "file": "annual_reports/documents.csv",
+        "columns": ["entity_name", "entity_role", "edb_id_name", "fy", "doc_type", "url", "status"],
+        "unique": ["entity_name", "fy"],
+        "not_null": ["entity_name", "entity_role", "edb_id_name", "fy", "status"],
+        "ranges": {"fy": (2024, 2026)},
+    },
+    {
         "file": "community/council_community_measures.csv",
         "columns": ["council", "population", "households", "dwellings", "median_household_income"],
         "unique": ["council"],
@@ -140,7 +154,32 @@ def qsdep_crosscheck(ok, warn, err, load, resolve):
         ok(f, "QSDEP cross-check", f"all {len(c)} towns within 15 points of the median gap ({med:+.0f}%)")
 
 
-CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck]
+def annual_report_register(ok, warn, err, load, resolve):
+    """Every EDB has current owners adding to 100%, and the document register covers FY24-26."""
+    own = load("annual_reports/ownership.csv")
+    edbs = set(load("pricing/sources.csv")["edb_id_name"])
+    cur = own[own["period_to"].isna()]
+    missing = sorted(edbs - set(cur["edb_id_name"]))
+    if missing:
+        err("annual_reports/ownership.csv", "coverage", f"no current owner for: {', '.join(missing)}")
+    shares = cur.groupby("edb_id_name")["share_pct"].sum()
+    off = shares[(shares - 100).abs() > 0.1]
+    for edb, s in off.items():
+        err("annual_reports/ownership.csv", "shares", f"{edb}: current shares add to {s:g}%")
+    if not missing and off.empty:
+        ok("annual_reports/ownership.csv", "coverage", f"all {len(edbs)} EDBs have owners adding to 100%")
+    docs = load("annual_reports/documents.csv")
+    nets = docs[docs["entity_role"] == "network"]
+    gap = sorted(edbs - set(nets["edb_id_name"]))
+    if gap:
+        err("annual_reports/documents.csv", "coverage", f"no document rows for: {', '.join(gap)}")
+    todo = docs[docs["status"] == "to_find"]
+    (warn if len(todo) else ok)("annual_reports/documents.csv", "links",
+                                f"{len(todo)} of {len(docs)} documents still to find" if len(todo)
+                                else f"all {len(docs)} documents found")
+
+
+CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register]
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
