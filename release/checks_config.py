@@ -70,11 +70,30 @@ TABLES = [
     },
 ]
 
+TABLES += [
+    {
+        "file": "pricing/qsdep_prices.csv",
+        "columns": ["town", "date", "component", "c_per_kwh_incl_gst"],
+        "unique": ["town", "date", "component"],
+        "ranges": {"c_per_kwh_incl_gst": (0, 150)},
+        "coverage": {"column": "town", "at_least": 40},
+        "fresh": {"column": "date", "max_age_months": 8},
+    },
+    {
+        "file": "pricing/qsdep_town_map.csv",
+        "columns": ["town", "qsdep_lines_company", "edb_id_name", "tariff_id"],
+        "unique": ["town"],
+        "not_null": ["edb_id_name", "tariff_id"],
+        "coverage": {"column": "edb_id_name", "at_least": 28},
+    },
+]
+
 MANIFESTS = [
     {"manifest": "geospatial/comcom/manifest.csv", "file_column": "file", "sha_column": "sha256",
      "base": "geospatial/comcom"},
     {"manifest": "community/census2023/manifest.csv", "file_column": "file", "sha_column": "sha256"},
     {"manifest": "community/mtagdp/manifest.csv", "file_column": "file", "sha_column": "sha256"},
+    {"manifest": "pricing/qsdep/manifest.csv", "file_column": "file", "sha_column": "sha256", "base": "pricing/qsdep"},
 ]
 
 
@@ -99,7 +118,29 @@ def pricing_covers_active_edbs(ok, warn, err, load, resolve):
                          f"no annual charge for: {', '.join(gap)}" if gap else f"all {len(active)} active EDBs priced")
 
 
-CUSTOM = [every_metric_defined, pricing_covers_active_edbs]
+def qsdep_crosscheck(ok, warn, err, load, resolve):
+    """Our schedule-based lines charges against MBIE's QSDEP lines component.
+
+    For RY27 MBIE uses low fixed charge tariffs and we use standard ones, so our
+    figures run above MBIE's by a typical margin. A town is flagged when its gap
+    is more than 15 points from the median gap. From RY28 (low fixed charge
+    regulations ended) a plain 10% limit should replace this.
+    """
+    f = resolve("pricing/qsdep_crosscheck_RY*.csv")
+    if not f:
+        warn("pricing/qsdep_crosscheck_RY27.csv", "cross-check", "no cross-check file")
+        return
+    c = load(f).dropna(subset=["gap_pct"])
+    med = c.gap_pct.median()
+    odd = c[(c.gap_pct - med).abs() > 15]
+    for _, r in odd.iterrows():
+        warn(f, "QSDEP cross-check", f"{r.town} ({r.tariff_id}): ours ${r.schedule_lines_annual_excl_gst:,.0f} vs "
+                                     f"MBIE ${r.qsdep_lines_annual_excl_gst:,.0f} ({r.gap_pct:+.0f}%, median gap {med:+.0f}%)")
+    if odd.empty:
+        ok(f, "QSDEP cross-check", f"all {len(c)} towns within 15 points of the median gap ({med:+.0f}%)")
+
+
+CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck]
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
@@ -112,5 +153,8 @@ BUNDLE = [
     "pricing/tou_band_summary_RY27.csv",
     "community/council_community_measures.csv",
     "community/council_gdp.csv",
+    "pricing/qsdep_prices.csv",
+    "pricing/qsdep_town_map.csv",
+    "pricing/qsdep_crosscheck_RY27.csv",
     "dashboard/*.csv",
 ]
