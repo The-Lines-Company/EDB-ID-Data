@@ -2,33 +2,40 @@
 vegetation (land cover), measured over the supply areas EDBs disclose to
 ComCom (geospatial/comcom/), i.e. where the network's load is.
 
-Sources (Manaaki Whenua - Landcare Research, LRIS portal, CC BY 4.0):
-- "LENZ - Slope": slope in degrees from a 25 m DEM
-- the current "LCDB v6" Land Cover Database (mainland), latest year's classes
+Sources (both CC BY 4.0):
+- Slope: computed from LINZ's "New Zealand Contour-Interpolated 8m DEM", read
+  from the public nz-elevation bucket (no key), at 16 m (one overview down).
+- Land cover: the current LCDB v6 (Manaaki Whenua - Landcare Research), read
+  page by page from LRIS's WFS service with LRIS_API_KEY (wxs:wfs scope).
 
-Raw layers are exported through the LRIS (Koordinates) API with LRIS_API_KEY,
-used in a temporary folder and not stored. Writes:
+Nothing national is stored: each DEM tile and each WFS page is summarised
+against the supply areas and discarded. Writes:
 - geospatial/cost_drivers/zone_substation_drivers.csv
 - geospatial/cost_drivers/edb_drivers.csv
-- geospatial/cost_drivers/manifest.csv (layer ids, titles, dates)
+- geospatial/cost_drivers/manifest.csv
 GITHUB_OUTPUT changed=true|false; job summary.
 """
-import csv, datetime as dt, glob, io, os, sys, tempfile, time, zipfile
+import csv, datetime as dt, glob, io, json, os, sys
+from urllib.parse import urljoin
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 import rasterio
-import rasterio.mask
+from rasterio.enums import Resampling
+from rasterio.features import geometry_mask
+from rasterio.windows import from_bounds
 import requests
+from shapely.geometry import box
 
-BASE = "https://lris.scinfo.org.nz"
-API = f"{BASE}/services/api/v1.x"
+DEM_COLLECTION = ("https://nz-elevation.s3.ap-southeast-2.amazonaws.com/"
+                  "new-zealand/new-zealand-contour/dem_8m/2193/collection.json")
+LRIS = "https://lris.scinfo.org.nz"
 OUT = os.path.join("geospatial", "cost_drivers")
 KEY = os.environ.get("LRIS_API_KEY", "").strip()
-S = requests.Session()
-S.headers.update({"Authorization": f"key {KEY}",
-                  "User-Agent": "TLC-EDB-ID-Data/1.0 (+https://github.com/The-Lines-Company/EDB-ID-Data)"})
+SCALE = 2          # read the 8 m DEM at 16 m
+PAGE = 5000        # WFS features per request
+UA = {"User-Agent": "TLC-EDB-ID-Data/1.0 (+https://github.com/The-Lines-Company/EDB-ID-Data)"}
 GROUPS = {
     "exotic_forest": ["Exotic Forest", "Forest - Harvested"],
     "indigenous_forest": ["Indigenous Forest", "Broadleaved Indigenous Hardwoods"],
@@ -41,12 +48,14 @@ GROUPS = {
     "built": ["Built-up Area (settlement)", "Urban Parkland/Open Space", "Transport Infrastructure",
               "Surface Mine or Dump"],
 }
+WOODY = ["exotic_forest", "indigenous_forest", "scrub", "deciduous_hardwoods"]
 lines = []
 
 
 def out(t=""):
-    print(t.replace(KEY, "***") if KEY else t)
-    lines.append(t.replace(KEY, "***") if KEY else t)
+    t = t.replace(KEY, "***") if KEY else t
+    print(t, flush=True)
+    lines.append(t)
 
 
 def finish(changed, code=0):
@@ -63,47 +72,128 @@ def fail(msg):
     finish(False, 1)
 
 
-def get(url, **kw):
-    if not url.startswith(BASE):
-        fail(f"refusing {url.split('?')[0]}")
-    r = S.get(url, timeout=kw.pop("timeout", 120), **kw)
+def http_json(url, params=None, headers=None):
+    r = requests.get(url, params=params, headers={**UA, **(headers or {})}, timeout=300)
     if r.status_code != 200:
-        fail(f"HTTP {r.status_code} from {url.split('?')[0]}: {r.text[:200]}")
-    return r
+        fail(f"HTTP {r.status_code} from {url.split('?')[0].replace(KEY, '***')}: {r.text[:200].replace(KEY, '***')}")
+    return r.json()
 
 
-def find(query, pick):
-    items = get(f"{API}/data/", params={"q": query, "page_size": 50}).json()
-    items = items.get("results", items) if isinstance(items, dict) else items
-    hits = [i for i in items if pick(i.get("title", ""))]
-    if len(hits) != 1:
-        fail(f"expected one LRIS item for '{query}', found {[i.get('title') for i in hits] or [i.get('title') for i in items[:8]]}")
-    return hits[0]
+# ---------- slope from the LINZ 8 m DEM ----------
+
+def dem_items():
+    col = http_json(DEM_COLLECTION)
+    links = [urljoin(DEM_COLLECTION, l["href"]) for l in col.get("links", []) if l.get("rel") == "item"]
+    if not links:
+        fail("no items in the LINZ 8 m DEM collection")
+    return links
 
 
-def export(item):
-    kind = str(item.get("kind") or item.get("type") or "").lower()
-    lid = item["id"]
-    if kind in ("grid", "raster"):
-        fmt = {kind: "image/tiff;subtype=geotiff"}
-    else:
-        fmt = {"vector": "application/x-ogc-gpkg"}
-    body = {"crs": "EPSG:2193", "formats": fmt, "items": [{"item": f"{API}/layers/{lid}/"}]}
-    r = S.post(f"{API}/exports/", json=body, timeout=120)
-    if r.status_code not in (200, 201, 202):
-        fail(f"export of {item.get('title')} refused: HTTP {r.status_code} {r.text[:300]}")
-    job = r.json()
-    url = job.get("url") or f"{API}/exports/{job['id']}/"
-    for _ in range(180):
-        job = get(url).json()
-        if job.get("state") == "complete":
+def slope_tiles(sets):
+    """sets: list of (GeoDataFrame, id column). One pass over the DEM tiles that touch any area."""
+    accs = [{k: np.zeros(len(g)) for k in ("n", "sum", "gt15", "gt25")} for g, _ in sets]
+    union = sets[0][0].geometry.union_all()
+    items = dem_items()
+    out(f"- DEM: {len(items)} tiles in the LINZ 8 m DEM collection")
+    used = 0
+    for href in items:
+        it = http_json(href)
+        asset = next((a for a in it["assets"].values() if str(a.get("href", "")).endswith((".tif", ".tiff"))), None)
+        if not asset:
+            continue
+        with rasterio.open(urljoin(href, asset["href"])) as src:
+            tb = box(*src.bounds)
+            if not tb.intersects(union):
+                continue
+            used += 1
+            h, w = src.height // SCALE, src.width // SCALE
+            z = src.read(1, out_shape=(h, w), resampling=Resampling.average, masked=True).astype("float64")
+            tr = src.transform * src.transform.scale(src.width / w, src.height / h)
+        gy, gx = np.gradient(z.filled(np.nan), abs(tr.a))
+        slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+        valid = np.isfinite(slope)
+        for (g, _), acc in zip(sets, accs):
+            for i in g.sindex.query(tb, predicate="intersects"):
+                geom = g.geometry.iloc[i].intersection(tb)
+                if geom.is_empty:
+                    continue
+                v = slope[~geometry_mask([geom], out_shape=(h, w), transform=tr) & valid]
+                if v.size:
+                    acc["n"][i] += v.size
+                    acc["sum"][i] += v.sum()
+                    acc["gt15"][i] += (v > 15).sum()
+                    acc["gt25"][i] += (v > 25).sum()
+        if used % 25 == 0:
+            out(f"  - DEM: {used} tiles processed")
+    out(f"- DEM: {used} tiles touched supply areas")
+    res = []
+    for (g, idc), acc in zip(sets, accs):
+        n = np.where(acc["n"] > 0, acc["n"], np.nan)
+        res.append(pd.DataFrame({idc: g[idc].values, "slope_mean_deg": acc["sum"] / n,
+                                 "pct_slope_over_15": 100 * acc["gt15"] / n, "pct_slope_over_25": 100 * acc["gt25"] / n}))
+    return res
+
+
+# ---------- land cover from LCDB v6 via WFS ----------
+
+def lcdb_layer():
+    d = http_json(f"{LRIS}/services/api/v1.x/data/", params={"q": "LCDB v6", "page_size": 50},
+                  headers={"Authorization": f"key {KEY}"})
+    items = d.get("results", d) if isinstance(d, dict) else d
+    pick = [i for i in items if i.get("title", "").lower().startswith("lcdb v6") and "land cover database" in i["title"].lower()
+            and "mainland" in i["title"].lower() and "trace" not in i["title"].lower() and "deprecated" not in i["title"].lower()]
+    if len(pick) != 1:
+        fail(f"expected one LCDB v6 land cover layer, found {[i.get('title') for i in pick]}")
+    return pick[0]
+
+
+def lcdb_cover(sets):
+    """sets: list of (GeoDataFrame, id column). Returns {id column: area by group}."""
+    layer = lcdb_layer()
+    wfs = f"{LRIS}/services;key={KEY}/wfs"
+    base = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": f"layer-{layer['id']}",
+            "outputFormat": "json", "srsName": "EPSG:2193", "count": PAGE}
+    first = http_json(wfs, {**base, "count": 1})
+    props = first["features"][0]["properties"] if first.get("features") else {}
+    names = sorted(k for k in props if k.lower().startswith("name_20"))
+    if not names:
+        fail(f"no Name_<year> field in LCDB properties: {list(props)[:20]}")
+    name_col = names[-1]
+    g2 = {n: g for g, ns in GROUPS.items() for n in ns}
+    acc = [dict() for _ in sets]
+    seen_other, start, total = set(), 0, 0
+    while True:
+        page = http_json(wfs, {**base, "startIndex": start, "sortBy": "id" if "id" in props else None})
+        feats = page.get("features", [])
+        if not feats:
             break
-        if job.get("state") in ("error", "cancelled", "gone"):
-            fail(f"export of {item.get('title')} ended '{job.get('state')}'")
-        time.sleep(10)
-    else:
-        fail(f"export of {item.get('title')} took over 30 minutes")
-    return get(job["download_url"], timeout=1800).content
+        lc = gpd.GeoDataFrame.from_features(feats, crs=2193)
+        lc["geometry"] = lc.make_valid()
+        lc["grp"] = lc[name_col].map(g2).fillna("other")
+        seen_other |= set(lc.loc[lc.grp == "other", name_col].dropna())
+        for k, (gdf, idc) in enumerate(sets):
+            x = gpd.overlay(gdf[[idc, "geometry"]], lc[["grp", "geometry"]], how="intersection", keep_geom_type=True)
+            if len(x):
+                s = x.assign(a=x.area).groupby([idc, "grp"]).a.sum()
+                for key, v in s.items():
+                    acc[k][key] = acc[k].get(key, 0) + v
+        total += len(feats)
+        start += len(feats)
+        if total % 50000 < PAGE:
+            out(f"  - land cover: {total:,} polygons read")
+        if len(feats) < PAGE:
+            break
+    out(f"- Land cover: {total:,} polygons from {layer['title']} (layer {layer['id']}), field {name_col}")
+    out(f"- Classes counted as other: {', '.join(sorted(seen_other))}")
+    res = []
+    for k, (gdf, idc) in enumerate(sets):
+        s = pd.Series(acc[k], dtype=float)
+        t = s.unstack(fill_value=0) if len(s) else pd.DataFrame()
+        share = 100 * t.div(gdf.set_index(idc).area.reindex(t.index), axis=0)
+        share.columns = [f"pct_{c}" for c in share.columns]
+        share["pct_woody"] = share[[f"pct_{c}" for c in WOODY if f"pct_{c}" in share.columns]].sum(axis=1)
+        res.append(share.reset_index().rename(columns={"index": idc}))
+    return res, layer, name_col
 
 
 def main():
@@ -120,74 +210,30 @@ def main():
     out(f"## Cost drivers from {os.path.basename(gp)}")
     out(f"- {len(zs)} supply areas, {len(edb)} EDBs")
 
-    slope_item = find("LENZ Slope", lambda t: t.strip().lower() == "lenz - slope")
-    lcdb_item = find("LCDB v6", lambda t: t.lower().startswith("lcdb v6") and "land cover database" in t.lower() and "mainland" in t.lower() and "deprecated" not in t.lower() and "trace" not in t.lower())
-    out(f"- Slope: {slope_item['title']} (layer {slope_item['id']})")
-    out(f"- Land cover: {lcdb_item['title']} (layer {lcdb_item['id']})")
+    zsl, esl = slope_tiles([(zs, "zid"), (edb, "edb")])
+    zs = zs.merge(zsl, on="zid")
+    edb = edb.merge(esl, on="edb")
+    out("- Slope done")
 
-    with tempfile.TemporaryDirectory() as td:
-        # Slope
-        zipfile.ZipFile(io.BytesIO(export(slope_item))).extractall(os.path.join(td, "slope"))
-        tif = [p for p in glob.glob(os.path.join(td, "slope", "**", "*.tif*"), recursive=True)][0]
-
-        def slope_stats(geoms):
-            rows = []
-            with rasterio.open(tif) as src:
-                g = geoms.to_crs(src.crs)
-                for geom in g.geometry:
-                    try:
-                        arr, _ = rasterio.mask.mask(src, [geom], crop=True, filled=False)
-                    except ValueError:
-                        rows.append((None, None, None)); continue
-                    v = arr.compressed().astype(float)
-                    v = v[(v >= 0) & (v <= 90)]
-                    rows.append((v.mean(), 100 * (v > 15).mean(), 100 * (v > 25).mean()) if v.size else (None, None, None))
-            return pd.DataFrame(rows, columns=["slope_mean_deg", "pct_slope_over_15", "pct_slope_over_25"])
-
-        zs = pd.concat([zs, slope_stats(zs)], axis=1)
-        edb = pd.concat([edb, slope_stats(edb)], axis=1)
-        out("- Slope done")
-
-        # Land cover
-        zipfile.ZipFile(io.BytesIO(export(lcdb_item))).extractall(os.path.join(td, "lcdb"))
-        gpk = glob.glob(os.path.join(td, "lcdb", "**", "*.gpkg"), recursive=True)[0]
-        cols = gpd.read_file(gpk, rows=1).columns
-        name_col = sorted(c for c in cols if c.lower().startswith("name_20"))[-1]
-        year = name_col.split("_")[-1]
-        lc = gpd.read_file(gpk, columns=[name_col], bbox=tuple(zs.total_bounds)).to_crs(2193)
-        lc["geometry"] = lc.make_valid()
-        g2 = {n: g for g, names in GROUPS.items() for n in names}
-        lc["grp"] = lc[name_col].map(g2).fillna("other")
-        unknown = sorted(set(lc.loc[lc.grp == "other", name_col]))
-        out(f"- Land cover year {year}; classes counted as other: {', '.join(unknown)}")
-
-        def cover(geoms, idcol):
-            x = gpd.overlay(geoms[[idcol, "geometry"]], lc[["grp", "geometry"]], how="intersection", keep_geom_type=True)
-            x["a"] = x.area
-            t = x.pivot_table(index=idcol, columns="grp", values="a", aggfunc="sum").fillna(0)
-            share = 100 * t.div(geoms.set_index(idcol).area.reindex(t.index), axis=0)
-            share.columns = [f"pct_{c}" for c in share.columns]
-            share["pct_woody"] = share[[c for c in share.columns if c in
-                                        ("pct_exotic_forest", "pct_indigenous_forest", "pct_scrub", "pct_deciduous_hardwoods")]].sum(axis=1)
-            return share.reset_index()
-
-        zs = zs.merge(cover(zs, "zid"), on="zid", how="left")
-        edb = edb.merge(cover(edb, "edb"), on="edb", how="left")
-        out("- Land cover done")
+    (zc, ec), layer, name_col = lcdb_cover([(zs, "zid"), (edb, "edb")])
+    zs = zs.merge(zc, on="zid", how="left")
+    edb = edb.merge(ec, on="edb", how="left")
+    out("- Land cover done")
 
     os.makedirs(OUT, exist_ok=True)
-    keep = ["edb", "name", "area_km2", "slope_mean_deg", "pct_slope_over_15", "pct_slope_over_25"] + \
-           sorted(c for c in zs.columns if c.startswith("pct_") and "slope" not in c)
+    pct = sorted(c for c in zs.columns if c.startswith("pct_") and "slope" not in c)
+    keep = ["edb", "name", "area_km2", "slope_mean_deg", "pct_slope_over_15", "pct_slope_over_25"] + pct
     zs[[c for c in keep if c in zs.columns]].round(2).sort_values(["edb", "name"]).to_csv(
         os.path.join(OUT, "zone_substation_drivers.csv"), index=False)
-    ekeep = [c for c in keep if c != "name" and c in edb.columns]
-    edb[ekeep].round(2).sort_values("edb").to_csv(os.path.join(OUT, "edb_drivers.csv"), index=False)
+    edb[[c for c in keep if c != "name" and c in edb.columns]].round(2).sort_values("edb").to_csv(
+        os.path.join(OUT, "edb_drivers.csv"), index=False)
+    today = dt.date.today().isoformat()
     with open(os.path.join(OUT, "manifest.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["input", "title", "lris_layer_id", "detail", "built"])
-        w.writerow(["slope", slope_item["title"], slope_item["id"], "degrees, 25 m", dt.date.today().isoformat()])
-        w.writerow(["land_cover", lcdb_item["title"], lcdb_item["id"], f"classes as at {year}", dt.date.today().isoformat()])
-        w.writerow(["supply_areas", os.path.basename(gp), "", "ComCom ID geospatial", dt.date.today().isoformat()])
+        w.writerow(["input", "source", "detail", "built"])
+        w.writerow(["slope", DEM_COLLECTION, f"LINZ Contour-Interpolated 8m DEM read at {8 * SCALE} m; slope in degrees", today])
+        w.writerow(["land_cover", f"{LRIS} layer {layer['id']}", f"{layer['title']}; field {name_col}", today])
+        w.writerow(["supply_areas", os.path.basename(gp), "ComCom ID geospatial, substation_polygon", today])
     t = edb.set_index("edb")
     if "The Lines Company" in t.index:
         r = t.loc["The Lines Company"]

@@ -1,11 +1,12 @@
 name: Cost drivers (terrain and vegetation)
 
-# Run by hand from the Actions tab. Exports the LENZ slope grid and the current
-# LCDB v6 land cover layer from Manaaki Whenua's LRIS portal (CC BY 4.0),
-# measures them over each zone substation supply area in geospatial/comcom/
-# and over each EDB's supply areas combined, and stores only the summaries in
+# Run by hand from the Actions tab. Computes slope from LINZ's 8 m DEM (public
+# nz-elevation bucket, no key) and reads the current LCDB v6 land cover from
+# Manaaki Whenua's LRIS portal through WFS (both CC BY 4.0), measures them over
+# each zone substation supply area in geospatial/comcom/ and over each EDB's
+# supply areas combined, and stores only the summaries in
 # geospatial/cost_drivers/ through a pull request that is merged straight away.
-# Needs the LRIS_API_KEY repository secret (query and exports scopes).
+# Needs the LRIS_API_KEY repository secret (wxs:wfs and query scopes).
 on:
   workflow_dispatch:
 
