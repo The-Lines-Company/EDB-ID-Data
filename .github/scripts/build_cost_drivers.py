@@ -121,7 +121,7 @@ def main():
     out(f"- {len(zs)} supply areas, {len(edb)} EDBs")
 
     slope_item = find("LENZ Slope", lambda t: t.strip().lower() == "lenz - slope")
-    lcdb_item = find("LCDB v6", lambda t: t.lower().startswith("lcdb v6") and "mainland" in t.lower() and "deprecated" not in t.lower())
+    lcdb_item = find("LCDB v6", lambda t: t.lower().startswith("lcdb v6") and "land cover database" in t.lower() and "mainland" in t.lower() and "deprecated" not in t.lower() and "trace" not in t.lower())
     out(f"- Slope: {slope_item['title']} (layer {slope_item['id']})")
     out(f"- Land cover: {lcdb_item['title']} (layer {lcdb_item['id']})")
 
