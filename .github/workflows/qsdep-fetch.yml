@@ -2,8 +2,9 @@ name: MBIE QSDEP fetch
 
 # Monthly check for a new MBIE Quarterly Survey of Domestic Electricity Prices
 # (snapshots on 15 Feb, May, Aug and Nov, published a few weeks later). A new
-# workbook replaces the old one in pricing/qsdep/ through a pull request that is
-# merged straight away. Can also be run by hand.
+# workbook replaces the old one in pricing/qsdep/, and the tidy price table and
+# cross-check against our schedule-based lines charges are rebuilt
+# (pricing/build_qsdep.py), through a pull request that is merged straight away. Can also be run by hand.
 on:
   schedule:
     - cron: "41 18 20 * *"
@@ -29,11 +30,17 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+        run: |
+          pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+          pip install --require-hashes --no-deps -r .github/requirements/qsdep.txt
 
       - name: Fetch QSDEP
         id: fetch
         run: python .github/scripts/fetch_qsdep.py
+
+      - name: Rebuild price table and cross-check
+        if: steps.fetch.outputs.changed == 'true'
+        run: python pricing/build_qsdep.py
 
       - name: Open and merge pull request
         if: steps.fetch.outputs.changed == 'true'
@@ -44,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add pricing/qsdep
+          git add pricing/qsdep pricing/qsdep_prices.csv pricing/qsdep_town_map.csv pricing/qsdep_crosscheck_RY27.csv
           git commit -m "MBIE QSDEP data $(date -u +%Y-%m-%d)"
           git push -u origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "MBIE QSDEP data $(date -u +%Y-%m-%d)" \

@@ -1,0 +1,43 @@
+town,qsdep_lines_company,edb_id_name,tariff_id,gxp_billed_approx
+Kerikeri,Top Energy,Top Energy,topenergy,False
+Whangarei,Northpower,Northpower,northpower,False
+Auckland North Shore,Vector (Northern),Vector Lines,vector-nth,False
+Auckland Central,Vector (Auckland),Vector Lines,vector-akl,False
+Pukekohe,Counties Power,Counties Energy,counties,False
+Tauranga,Powerco (Tauranga),Powerco,pco-tauranga,False
+Hamilton,WEL Networks,WEL Networks,wel,False
+Thames,Powerco (Thames Valley),Powerco,pco-valley,False
+Cambridge,Waipa Networks,Waipa Networks,waipa,False
+Whakatane,Horizon Energy (Urban),Horizon Networks,horizon,False
+Rotorua,Unison (Rotorua),Unison Networks,unison-rt,False
+Taupo,Unison (Taupo),Unison Networks,unison-rt,False
+Gisborne,Firstlight Network,Firstlight Network,firstlight,False
+New Plymouth,Powerco (Western A - Nth Taranaki),Powerco,pco-west-a,True
+Otorohanga,The Lines Company (Hangatiki GXP - LV High Density),The Lines Company,tlc-n-high,False
+Taumarunui,The Lines Company (Ongarue GXP - LV High Density),The Lines Company,tlc-s-high,False
+Napier,Unison (Hawke's Bay),Unison Networks,unison-hb,False
+Hawera,Powerco (Western B - Sth Taranaki),Powerco,pco-west-b,True
+Waipukurau,Centralines,Centralines,centralines,False
+Whanganui,Powerco (Western A - Whanganui),Powerco,pco-west-a,True
+Dannevirke,Scanpower,Scanpower,scanpower,True
+Masterton,Powerco (Western B - Wairarapa),Powerco,pco-west-b,True
+Palmerston North,Powerco (Western A - Manawatu),Powerco,pco-west-a,True
+Paraparaumu,Electra,Electra,electra,False
+Wellington City,Wellington Electricity Lines,Wellington Electricity,well,False
+Nelson,Nelson Electricity,Network Tasman,ntnelson,False
+Richmond,Network Tasman,Network Tasman,ntasman,False
+Blenheim,Marlborough Lines (Non-remote),Marlborough Lines,marlborough,False
+Westport,Buller Electricity,Buller Electricity,buller,False
+Greymouth,Westpower,Westpower,westpower,False
+Rangiora,Mainpower (North Canterbury),MainPower NZ,mainpower,False
+Kaiapoi,Mainpower (Kaiapoi),MainPower NZ,mainpower,False
+Christchurch,Orion NZ,Orion NZ,orion,True
+Ashburton,EA Networks,EA Networks,eanetworks,False
+Timaru,Alpine Energy (Low Cost Area),Alpine Energy,alpine-lca,False
+Oamaru,Network Waitaki,Network Waitaki,waitaki,False
+Dunedin,Aurora Energy (Dunedin),Aurora Energy,aurora-dun,False
+Queenstown,Aurora Energy (Queenstown),Aurora Energy,aurora-qtn,False
+Cromwell,Aurora Energy (Clyde/Cromwell),Aurora Energy,aurora-cen,False
+Balclutha,OtagoNet Joint Venture,OtagoNet,otagonet,True
+Winton,The Power Company (Urban),The Power Company,tpcl-urban,True
+Invercargill,Electricity Invercargill,Electricity Invercargill,eil,True
