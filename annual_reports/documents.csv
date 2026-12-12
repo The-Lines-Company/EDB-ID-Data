@@ -14,11 +14,11 @@ Centralines,network,Centralines,2026,2026-03-31,annual_report,,to_find,,
 Counties Energy,network,Counties Energy,2024,2024-03-31,annual_report,,to_find,,
 Counties Energy,network,Counties Energy,2025,2025-03-31,annual_report,https://assets.countiesenergy.co.nz/app/uploads/2025/08/05132805/Annual-Report-2025.pdf,found,,Includes an 'Our Trust' section.
 Counties Energy,network,Counties Energy,2026,2026-03-31,annual_report,https://assets.countiesenergy.co.nz/app/uploads/2026/08/18164055/Annual-Report-FY26-1.pdf,found,,
-EA Networks,network,EA Networks,2024,2024-03-31,annual_report,https://eanetworks.co.nz/assets/PDFs/Disclosures/2024/2024-EA-Annual-Report-signed-1.pdf,found,https://www.eanetworks.co.nz/disclosures,Shareholders' Committee Year in Review also published.
-EA Networks,network,EA Networks,2025,2025-03-31,annual_report,https://www.eanetworks.co.nz/assets/PDFs/Disclosures/2025/2025-EA-Annual-Report-Signed.pdf,found,https://www.eanetworks.co.nz/disclosures,
+EA Networks,network,EA Networks,2024,2024-03-31,annual_report,,to_find,https://www.eanetworks.co.nz/disclosures,Old link 404s; site moved files to web-assets.eanetworks.co.nz.
+EA Networks,network,EA Networks,2025,2025-03-31,annual_report,https://web-assets.eanetworks.co.nz/f/285789107945704/x/e573b8ca41/2025-annual-report.pdf,found,https://www.eanetworks.co.nz/disclosures,Year in review: https://web-assets.eanetworks.co.nz/f/285789107945704/x/36e7b6ec15/2025-year-in-review.pdf
 EA Networks,network,EA Networks,2026,2026-03-31,annual_report,https://web-assets.eanetworks.co.nz/f/285789107945704/x/02c7b1a5fc/ea-fy26-annual-report.pdf,found,https://www.eanetworks.co.nz/disclosures,
-Electra,network,Electra,2024,2024-03-31,annual_report,,to_find,https://electra.co.nz/our-company/disclosures,
-Electra,network,Electra,2025,2025-03-31,annual_report,https://electra.co.nz/wp-content/uploads/2025/06/2025-Electra-Annual-Report.pdf,found,https://electra.co.nz/our-company/disclosures,
+Electra,network,Electra,2024,2024-03-31,annual_report,https://electra.co.nz/wp-content/uploads/2026/04/2024-Annual-Report-2.pdf,found,https://electra.co.nz/our-company/disclosures,
+Electra,network,Electra,2025,2025-03-31,annual_report,https://electra.co.nz/wp-content/uploads/2026/06/2025-Electra-Annual-Report.pdf,found,https://electra.co.nz/our-company/disclosures,Moved in 2026; old link 404s.
 Electra,network,Electra,2026,2026-03-31,annual_report,https://electra.co.nz/wp-content/uploads/2026/06/2026-Annual-Report.pdf,found,https://electra.co.nz/our-company/disclosures,
 Electricity Invercargill,network,Electricity Invercargill,2024,2024-03-31,annual_report,https://powernet.co.nz/wp-content/uploads/2024/08/EIL_2024AnnualReport_Digital.pdf,found,,Hosted on powernet.co.nz.
 Electricity Invercargill,network,Electricity Invercargill,2025,2025-03-31,annual_report,https://powernet.co.nz/wp-content/uploads/2025/07/EIL_2025AnnualReport_DIGITAL.pdf,found,,Hosted on powernet.co.nz.
@@ -71,9 +71,9 @@ Top Energy,network,Top Energy,2026,2026-03-31,annual_report,https://topenergy.co
 Unison Networks,network,Unison Networks,2024,2024-03-31,annual_report,,to_find,,
 Unison Networks,network,Unison Networks,2025,2025-03-31,annual_report,,to_find,,
 Unison Networks,network,Unison Networks,2026,2026-03-31,annual_report,https://www.unison.co.nz/media/zrcc0jja/fy26-unison-annual-report-website.pdf,found,,Includes a Trustees' Statement.
-Vector Lines,network,Vector Lines,2024,2024-06-30,annual_report,,to_find,https://www.vector.co.nz/reports,
-Vector Lines,network,Vector Lines,2025,2025-06-30,annual_report,,to_find,https://www.vector.co.nz/reports,
-Vector Lines,network,Vector Lines,2026,2026-06-30,annual_report,https://announcements.nzx.com/attachment/474692.pdf,found,https://www.vector.co.nz/reports,"Year ended 30 June 2026. Group report (electricity, gas, other)."
+Vector Lines,network,Vector Lines,2024,2024-06-30,annual_report,https://media.vector.co.nz/production/documents/annualreport2024.pdf,found,https://www.vector.co.nz/investors/reports,"Year ended 30 June 2024. Group report (electricity, gas, other)."
+Vector Lines,network,Vector Lines,2025,2025-06-30,annual_report,https://media.vector.co.nz/production/documents/annualreport.pdf,found,https://www.vector.co.nz/investors/reports,"Year ended 30 June 2025. Group report (electricity, gas, other)."
+Vector Lines,network,Vector Lines,2026,2026-06-30,annual_report,https://media.vector.co.nz/production/documents/annualreport2026.pdf,found,https://www.vector.co.nz/investors/reports,"Year ended 30 June 2026. Group report (electricity, gas, other)."
 WEL Networks,network,WEL Networks,2024,2024-03-31,annual_report,,to_find,,
 WEL Networks,network,WEL Networks,2025,2025-03-31,annual_report,https://www.wel.co.nz/media/eeshytk3/wel-annual-report-2025-web-11-july.pdf,found,,
 WEL Networks,network,WEL Networks,2026,2026-03-31,financial_statements,https://www.wel.co.nz/media/00zbommz/wel-financial-statements-fy26.pdf,found,,
@@ -91,15 +91,15 @@ LineTrust South Canterbury,owner_trust,Alpine Energy,2025,,trust_annual_report,,
 LineTrust South Canterbury,owner_trust,Alpine Energy,2026,,trust_annual_report,,to_find,,
 Buller Electric Power Trust,owner_trust,Buller Electricity,2024,,trust_financial_statements,https://bullerelectricity.co.nz/wp-content/uploads/Buller-Electric-Power-Trust-Financial-Statements-31-March-2024.pdf,found,https://bullerelectricity.co.nz/?p=5346,
 Buller Electric Power Trust,owner_trust,Buller Electricity,2025,,trust_financial_statements,https://bullerelectricity.co.nz/wp-content/uploads/Buller-Electric-Power-Trust-Financial-Statements-31-March-2025.pdf,found,https://bullerelectricity.co.nz/?p=5346,
-Buller Electric Power Trust,owner_trust,Buller Electricity,2026,,trust_annual_report,,to_find,https://bullerelectricity.co.nz/?p=5346,
+Buller Electric Power Trust,owner_trust,Buller Electricity,2026,,trust_financial_statements,https://bullerelectricity.co.nz/wp-content/uploads/Buller-Electric-Power-Trust-Financial-Statements-31-March-2026.pdf,found,https://bullerelectricity.co.nz/?p=5346,Found on the trust page.
 Central Hawke's Bay Consumers' Power Trust,owner_trust,Centralines,2024,,trust_annual_report,,to_find,,
 Central Hawke's Bay Consumers' Power Trust,owner_trust,Centralines,2025,,trust_annual_report,,to_find,,
 Central Hawke's Bay Consumers' Power Trust,owner_trust,Centralines,2026,,trust_annual_report,,to_find,,
 Counties Energy Trust,owner_trust,Counties Energy,2024,,trust_annual_report,,to_find,,
 Counties Energy Trust,owner_trust,Counties Energy,2025,,trust_annual_report,,to_find,,
 Counties Energy Trust,owner_trust,Counties Energy,2026,,trust_annual_report,,to_find,,
-Electra Trust,owner_trust,Electra,2024,,trust_annual_report,,to_find,https://www.electratrust.co.nz/?p=103,
-Electra Trust,owner_trust,Electra,2025,,trust_annual_review,https://www.electratrust.co.nz/wp-content/uploads/2025/06/Electra_Trust2025_Digital.pdf,found,https://www.electratrust.co.nz/?p=103,
+Electra Trust,owner_trust,Electra,2024,,trust_annual_report,https://www.electratrust.co.nz/wp-content/uploads/2024/07/Annual-Report-2024.pdf,found,https://www.electratrust.co.nz/?p=103,Found on the trust's annual reports page.
+Electra Trust,owner_trust,Electra,2025,,trust_annual_report,https://www.electratrust.co.nz/wp-content/uploads/2025/06/ELECTRA_TRUST_-_2024-2025_Financial_Statements-Final-SIGNED-and-audit-opinion-23-June-2025.pdf,found,https://www.electratrust.co.nz/?p=103,Audited annual report. Annual review: https://www.electratrust.co.nz/wp-content/uploads/2025/06/Electra_Trust2025_Digital.pdf
 Electra Trust,owner_trust,Electra,2026,,trust_annual_report,https://www.electratrust.co.nz/wp-content/uploads/2026/06/Electra-Trust-Annual-Report-2026.pdf,found,https://www.electratrust.co.nz/?p=103,Annual review: https://www.electratrust.co.nz/wp-content/uploads/2026/07/Trust2026-Annual-Report-updated.pdf
 MainPower Trust,owner_trust,MainPower NZ,2024,,trust_annual_report,,to_find,https://www.mainpowertrust.co.nz/,
 MainPower Trust,owner_trust,MainPower NZ,2025,,trust_annual_report,,to_find,https://www.mainpowertrust.co.nz/,
@@ -134,9 +134,9 @@ Hawke's Bay Power Consumers' Trust,owner_trust,Unison Networks,2026,,trust_annua
 Entrust,owner_trust,Vector Lines,2024,,trust_annual_report,,to_find,https://entrustnz.co.nz/,
 Entrust,owner_trust,Vector Lines,2025,,trust_annual_report,,to_find,https://entrustnz.co.nz/,
 Entrust,owner_trust,Vector Lines,2026,,trust_annual_report,,to_find,https://entrustnz.co.nz/,
-WEL Energy Trust,owner_trust,WEL Networks,2024,,trust_annual_report,https://www.welenergytrust.co.nz/wp-content/uploads/2024/07/FINAL-Annual-Report-2024.pdf,found,https://www.welenergytrust.co.nz/,
-WEL Energy Trust,owner_trust,WEL Networks,2025,,trust_annual_report,https://www.welenergytrust.co.nz/wp-content/uploads/2025/07/FINAL-Annual-Report-2025.pdf,found,https://www.welenergytrust.co.nz/,
-WEL Energy Trust,owner_trust,WEL Networks,2026,,trust_annual_report,,to_find,https://www.welenergytrust.co.nz/,
+WEL Energy Trust,owner_trust,WEL Networks,2024,,trust_annual_report,https://cdn.prod.website-files.com/686dd47fd5f05d9ad259c3cf/6a56d57bf930088303a7367e_FINAL%20Annual%20Report%202024.pdf,found,https://welenergytrust.co.nz/documents/documents,Site moved in 2026; old links 404.
+WEL Energy Trust,owner_trust,WEL Networks,2025,,trust_annual_report,https://cdn.prod.website-files.com/686dd47fd5f05d9ad259c3cf/691bd224cdab4683cc0ea71e_FINAL-Annual-Report-2025.pdf,found,https://welenergytrust.co.nz/documents/documents,Site moved in 2026; old links 404.
+WEL Energy Trust,owner_trust,WEL Networks,2026,,trust_annual_report,https://cdn.prod.website-files.com/686dd47fd5f05d9ad259c3cf/6a5848db7970540a7995b53a_FINAL%20Annual%20Report%202026%20Low%20Res.pdf,found,https://welenergytrust.co.nz/documents/documents,Site moved in 2026; old links 404.
 Waipā Networks Trust,owner_trust,Waipa Networks,2024,,trust_annual_report,,to_find,https://www.waipanetworkstrust.co.nz/,
 Waipā Networks Trust,owner_trust,Waipa Networks,2025,,trust_annual_report,,to_find,https://www.waipanetworkstrust.co.nz/,
 Waipā Networks Trust,owner_trust,Waipa Networks,2026,,trust_financial_statements,https://www.waipanetworkstrust.co.nz/site_files/38655/upload_files/Waipa%20Networks%20Trust%20-%20Financials%20FY26%20-%20Signed.pdf?dl=1,found,https://www.waipanetworkstrust.co.nz/,Chair's report: https://www.waipanetworkstrust.co.nz/site_files/38655/upload_files/Chairpersons%20Report%2026%20FINAL.pdf?dl=1
