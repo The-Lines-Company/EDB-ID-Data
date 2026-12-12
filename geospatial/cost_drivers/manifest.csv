@@ -1,0 +1,4 @@
+input,source,detail,built
+slope,https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand-contour/dem_8m/2193/collection.json,LINZ Contour-Interpolated 8m DEM read at 16 m; slope in degrees,2026-12-12
+land_cover,https://lris.scinfo.org.nz layer 123148,"LCDB v6.0 - Land Cover Database version 6.0, Mainland, New Zealand; field Name_2023",2026-12-12
+supply_areas,EDB_ID_zone_substations_2026-09-01.gpkg,"ComCom ID geospatial, substation_polygon",2026-12-12
