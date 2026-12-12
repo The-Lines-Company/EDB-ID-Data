@@ -1,0 +1,54 @@
+name: MBIE QSDEP fetch
+
+# Monthly check for a new MBIE Quarterly Survey of Domestic Electricity Prices
+# (snapshots on 15 Feb, May, Aug and Nov, published a few weeks later). A new
+# workbook replaces the old one in pricing/qsdep/ through a pull request that is
+# merged straight away. Can also be run by hand.
+on:
+  schedule:
+    - cron: "41 18 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: qsdep-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Fetch QSDEP
+        id: fetch
+        run: python .github/scripts/fetch_qsdep.py
+
+      - name: Open and merge pull request
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="qsdep-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add pricing/qsdep
+          git commit -m "MBIE QSDEP data $(date -u +%Y-%m-%d)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "MBIE QSDEP data $(date -u +%Y-%m-%d)" \
+            --body "Fetched by the MBIE QSDEP fetch workflow. Source: Ministry of Business, Innovation and Employment, Quarterly Survey of Domestic Electricity Prices, CC BY 4.0." \
+          || { echo "Could not open the PR; branch $BRANCH is pushed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but not merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
