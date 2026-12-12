@@ -1,0 +1,32 @@
+name: Data checks
+
+# Runs the release checks (release/checks_config.py) on every change to main,
+# on pull requests and weekly, so a broken or suspicious file shows up as a
+# failed run straight away rather than at release time.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes --no-deps -r .github/requirements/comcom-id.txt
+
+      - name: Run checks
+        run: python release/checks.py --report "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/checks.json"
