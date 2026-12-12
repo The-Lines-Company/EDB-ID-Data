@@ -2,7 +2,7 @@ entity_name,entity_role,edb_id_name,fy,period_end,doc_type,url,status,listing_pa
 Alpine Energy,network,Alpine Energy,2024,2024-03-31,annual_report,https://www.alpineenergy.co.nz/__data/assets/pdf_file/0017/32840/Annual-Report-FY2024-FINAL.pdf,found,https://www.alpineenergy.co.nz/corporate/disclosures,Site blocks Actions: manual download.
 Alpine Energy,network,Alpine Energy,2025,2025-03-31,annual_report,https://www.alpineenergy.co.nz/__data/assets/pdf_file/0012/40215/AEL-Annual-Report-FY2025.pdf,found,https://www.alpineenergy.co.nz/corporate/disclosures,Site blocks Actions: manual download.
 Alpine Energy,network,Alpine Energy,2026,2026-03-31,annual_report,https://www.alpineenergy.co.nz/__data/assets/pdf_file/0028/49708/AEL-Annual-Report-FY2026_signed-and-stamped-30.6.26-1.pdf,found,https://www.alpineenergy.co.nz/corporate/disclosures,Site blocks Actions: manual download.
-Aurora Energy,network,Aurora Energy,2024,2024-06-30,annual_report,,to_find,,
+Aurora Energy,network,Aurora Energy,2024,2024-06-30,annual_report,https://www.dunedin.govt.nz/resources/documents/council/dunedin-city-holdings/aurora-current-docs/previous-reports-and-statements/annual-reports/Aurora-Energy-Annual-Report-2024.pdf,found,,Year ended 30 June 2024.
 Aurora Energy,network,Aurora Energy,2025,2025-06-30,annual_report,https://www.dunedin.govt.nz/__data/assets/pdf_file/0004/1257457/Aurora-Energy-Ltd-Annual-Report-2025.pdf,found,,Year ended 30 June 2025.
 Aurora Energy,network,Aurora Energy,2026,2026-06-30,annual_report,,to_find,,
 Buller Electricity,network,Buller Electricity,2024,2024-03-31,financial_statements,https://bullerelectricity.co.nz/wp-content/uploads/BEL-Financial-Report-March-2024.pdf,found,,
@@ -26,9 +26,9 @@ Electricity Invercargill,network,Electricity Invercargill,2026,2026-03-31,annual
 Firstlight Network,network,Firstlight Network,2024,2024-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
 Firstlight Network,network,Firstlight Network,2025,2025-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
 Firstlight Network,network,Firstlight Network,2026,2026-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
-Horizon Networks,network,Horizon Networks,2024,2024-03-31,annual_report,,to_find,,
-Horizon Networks,network,Horizon Networks,2025,2025-03-31,annual_report,,to_find,,
-Horizon Networks,network,Horizon Networks,2026,2026-03-31,annual_report,,to_find,,
+Horizon Networks,network,Horizon Networks,2024,2024-03-31,annual_report,,to_find,,No standalone annual report found; Trust Horizon's consolidated statements include it. Check the Companies Office.
+Horizon Networks,network,Horizon Networks,2025,2025-03-31,annual_report,,to_find,,No standalone annual report found; Trust Horizon's consolidated statements include it. Check the Companies Office.
+Horizon Networks,network,Horizon Networks,2026,2026-03-31,annual_report,,to_find,,No standalone annual report found; Trust Horizon's consolidated statements include it. Check the Companies Office.
 MainPower NZ,network,MainPower NZ,2024,2024-03-31,annual_report,,to_find,,
 MainPower NZ,network,MainPower NZ,2025,2025-03-31,annual_report,https://www.mainpower.co.nz/wp-content/uploads/2025/07/MPNZ-Annual-Report-2025-2.pdf,found,,
 MainPower NZ,network,MainPower NZ,2026,2026-03-31,annual_report,https://www.mainpower.co.nz/wp-content/uploads/2026/07/MainPower-Annual-Report-2026-WEB.pdf,found,,
@@ -41,19 +41,19 @@ Nelson Electricity,network,Nelson Electricity,2026,2026-03-31,annual_report,,to_
 Network Tasman,network,Network Tasman,2024,2024-03-31,annual_report,https://networktasman.co.nz/wp-content/uploads/2024/07/NTL-Annual-Report-2024.pdf,found,,Earlier reports on networktasman.co.nz/wp-content/uploads.
 Network Tasman,network,Network Tasman,2025,2025-03-31,annual_report,,to_find,,Earlier reports on networktasman.co.nz/wp-content/uploads.
 Network Tasman,network,Network Tasman,2026,2026-03-31,annual_report,,to_find,,Earlier reports on networktasman.co.nz/wp-content/uploads.
-Network Waitaki,network,Network Waitaki,2024,2024-03-31,annual_report,,to_find,,
-Network Waitaki,network,Network Waitaki,2025,2025-03-31,annual_report,,to_find,,
-Network Waitaki,network,Network Waitaki,2026,2026-03-31,annual_report,,to_find,,
-Northpower,network,Northpower,2024,2024-03-31,annual_report,,to_find,,
+Network Waitaki,network,Network Waitaki,2024,2024-03-31,annual_report,https://www.networkwaitaki.co.nz/assets/Annual-report/NTW-24828-Annual-Report_2024_web.pdf,found,,
+Network Waitaki,network,Network Waitaki,2025,2025-03-31,annual_report,,to_find,,Same folder as FY24 and FY26 (networkwaitaki.co.nz/assets/Annual-report/); file name not found yet.
+Network Waitaki,network,Network Waitaki,2026,2026-03-31,annual_report,https://www.networkwaitaki.co.nz/assets/Annual-report/NTW-26665-Annual-Report_2026_web.pdf,found,,
+Northpower,network,Northpower,2024,2024-03-31,annual_report,https://northpower.nz/wp-content/uploads/2024/07/Annual-report-final-1-July.pdf,found,,
 Northpower,network,Northpower,2025,2025-03-31,financial_statements,https://northpower.nz/wp-content/uploads/2025/06/Northpower-Annual-Report-2025_DIGITAL_Financials.pdf,found,,Narrative report: https://northpower.nz/wp-content/uploads/2025/06/Northpower-Annual-Report-2025_DIGITAL.pdf
 Northpower,network,Northpower,2026,2026-03-31,financial_statements,https://northpower.nz/wp-content/uploads/2026/07/NPAR26-Financials.pdf,found,,Narrative report: https://northpower.nz/wp-content/uploads/2026/06/Northpower_Annual-Report-2026.pdf
-Orion NZ,network,Orion NZ,2024,2024-03-31,annual_report,,to_find,,
+Orion NZ,network,Orion NZ,2024,2024-03-31,annual_report,https://oriongroup.co.nz/assets/Our-story/Publications/Orion-Group-Annual-Report-2024.pdf,found,,
 Orion NZ,network,Orion NZ,2025,2025-03-31,annual_report,https://www.oriongroup.co.nz/assets/Our-story/Publications/Orion-Group-Annual-Report-2025.pdf,found,,
 Orion NZ,network,Orion NZ,2026,2026-03-31,annual_report,https://www.oriongroup.co.nz/assets/Our-story/Publications/Orion-Group-Annual-Report-2026.pdf,found,,
 OtagoNet,network,OtagoNet,2024,2024-03-31,annual_report,,to_find,,FY24 was a joint venture: check the TPCL and EIL reports.
 OtagoNet,network,OtagoNet,2025,2025-03-31,group_annual_report,https://powernet.co.nz/wp-content/uploads/2025/08/2025-TPCL-Group-Annual-Report.pdf,found,,Within the TPCL group report.
 OtagoNet,network,OtagoNet,2026,2026-03-31,annual_report,,to_find,,FY24 was a joint venture: check the TPCL and EIL reports.
-Powerco,network,Powerco,2024,2024-03-31,annual_report,,to_find,,
+Powerco,network,Powerco,2024,2024-03-31,integrated_report,https://powerco.co.nz/-/media/project/powerco/powerco-documents/what-we-do/integrated-report/powerco-integrated-report_final.pdf,found,,
 Powerco,network,Powerco,2025,2025-03-31,integrated_report,https://www.powerco.co.nz/-/media/project/powerco/powerco-documents/who-we-are---pricing-and-disclosures/integrated-report_2025_final.pdf,found,,
 Powerco,network,Powerco,2026,2026-03-31,annual_report,,to_find,,
 Scanpower,network,Scanpower,2024,2024-03-31,annual_report,,to_find,,
@@ -62,10 +62,10 @@ Scanpower,network,Scanpower,2026,2026-03-31,annual_report,,to_find,,
 The Lines Company,network,The Lines Company,2024,2024-03-31,annual_report,https://www.thelinescompany.co.nz/site/uploads/2024/08/TLC478-TLC-Annual-Report-2024-SPP-FINAL.pdf,found,https://www.thelinescompany.co.nz/disclosure-archive/,
 The Lines Company,network,The Lines Company,2025,2025-03-31,annual_report,https://www.thelinescompany.co.nz/site/uploads/2025/09/TLC-Annual-Report-2025_FINAL-reduced-size-1.pdf,found,https://www.thelinescompany.co.nz/disclosure-archive/,
 The Lines Company,network,The Lines Company,2026,2026-03-31,annual_report,https://www.thelinescompany.co.nz/site/uploads/2026/08/TLC550-TLC-Annual-Report-2026-f_a-1.pdf,found,https://www.thelinescompany.co.nz/disclosures/,
-The Power Company,network,The Power Company,2024,2024-03-31,annual_report,,to_find,,
+The Power Company,network,The Power Company,2024,2024-03-31,annual_report,https://powernet.co.nz/wp-content/uploads/2024/08/TPCL_2024AnnualReport_digital.pdf,found,,Group financial statements: https://powernet.co.nz/wp-content/uploads/2024/06/Signed-TPC-Group-2024-FS_stamped-1.pdf
 The Power Company,network,The Power Company,2025,2025-03-31,group_annual_report,https://powernet.co.nz/wp-content/uploads/2025/08/2025-TPCL-Group-Annual-Report.pdf,found,,
 The Power Company,network,The Power Company,2026,2026-03-31,annual_report,,to_find,,
-Top Energy,network,Top Energy,2024,2024-03-31,annual_report,,to_find,,
+Top Energy,network,Top Energy,2024,2024-03-31,annual_report,https://topenergy.co.nz/assets/Top-Energy_Annual-Report-2023-24_V11.pdf,found,,
 Top Energy,network,Top Energy,2025,2025-03-31,annual_report,https://topenergy.co.nz/assets/Top-Energy_Annual-Report-2024-25.pdf,found,,
 Top Energy,network,Top Energy,2026,2026-03-31,annual_report,https://topenergy.co.nz/assets/Top-Energy_Annual-Report-2025-26_Final_Optimized.pdf,found,,
 Unison Networks,network,Unison Networks,2024,2024-03-31,annual_report,https://www.unison.co.nz/media/nk2hho5d/2024-unison-annual-report-online-pdf.pdf,found,https://www.unison.co.nz/tell-me-about/unison-group/publications-disclosures/annual-reports/,Year inferred from title; confirm on extraction.
@@ -83,9 +83,9 @@ Waipa Networks,network,Waipa Networks,2026,2026-03-31,annual_report,https://waip
 Wellington Electricity,network,Wellington Electricity,2024,2024-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
 Wellington Electricity,network,Wellington Electricity,2025,2025-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
 Wellington Electricity,network,Wellington Electricity,2026,2026-03-31,annual_report,,to_find,,Investor-owned: look for financial statements on the Companies Office register.
-Westpower,network,Westpower,2024,2024-03-31,annual_report,,to_find,,
-Westpower,network,Westpower,2025,2025-03-31,annual_report,,to_find,,
-Westpower,network,Westpower,2026,2026-03-31,annual_report,,to_find,,
+Westpower,network,Westpower,2024,2024-03-31,annual_report,https://cdn.sanity.io/files/uy55ipiu/public_content/59466ce7dc5dc17b7f2a4ec05439bbe3a749ed46.pdf,found,https://westpower.co.nz/disclosures/annual-reports,
+Westpower,network,Westpower,2025,2025-03-31,annual_report,https://cdn.sanity.io/files/uy55ipiu/public_content/d8e384f0e3bd234953714a328fd017879720f2ab.pdf,found,https://westpower.co.nz/disclosures/annual-reports,
+Westpower,network,Westpower,2026,2026-03-31,annual_report,https://cdn.sanity.io/files/uy55ipiu/public_content/3e2c1423d541154fe64b014940707a66ccb0cc8f.pdf,found,https://westpower.co.nz/disclosures/annual-reports,
 LineTrust South Canterbury,owner_trust,Alpine Energy,2024,,trust_annual_report,,to_find,,
 LineTrust South Canterbury,owner_trust,Alpine Energy,2025,,trust_annual_report,,to_find,,
 LineTrust South Canterbury,owner_trust,Alpine Energy,2026,,trust_annual_report,,to_find,,
@@ -125,7 +125,7 @@ Waitomo Energy Services Customer Trust,owner_trust,The Lines Company,2026,,trust
 Southland Power Trust,owner_trust,The Power Company,2024,,trust_annual_report,,to_find,,
 Southland Power Trust,owner_trust,The Power Company,2025,,trust_annual_report,,to_find,,
 Southland Power Trust,owner_trust,The Power Company,2026,,trust_annual_report,,to_find,,
-Top Energy Consumer Trust,owner_trust,Top Energy,2024,,trust_annual_report,,to_find,,
+Top Energy Consumer Trust,owner_trust,Top Energy,2024,,trust_financial_statements,https://topenergy.co.nz/assets/2024-Top-Energy-Consumer-Trust-Financial-Statement-25.06.2024-signed-by-trustees.pdf,found,,
 Top Energy Consumer Trust,owner_trust,Top Energy,2025,,trust_financial_statements,https://topenergy.co.nz/assets/2025-Audited-Top-Energy-Consumer-Trust-Financial-Statements.pdf,found,,
 Top Energy Consumer Trust,owner_trust,Top Energy,2026,,trust_financial_statements,https://topenergy.co.nz/assets/2026-Top-Energy-Consumer-Trust-Financial-Statements.pdf,found,,
 Hawke's Bay Power Consumers' Trust,owner_trust,Unison Networks,2024,,trust_financial_statements,https://www.hbpct.co.nz/wp-content/uploads/2025/05/Signed-2024-HBPCT-Financial-Statements.pdf,found,https://www.hbpct.co.nz/annual-reports/,Consolidated with Unison: https://www.hbpct.co.nz/wp-content/uploads/2025/05/Signed-2024-Group-Financial-Statements.pdf
@@ -144,5 +144,5 @@ West Coast Electric Power Trust,owner_trust,Westpower,2024,,trust_financial_stat
 West Coast Electric Power Trust,owner_trust,Westpower,2025,,trust_financial_statements,https://cdn.prod.website-files.com/65c3ea0c2c990f951a7c85ba/688ade1698fe54009326cbf8_2025%20Financial%20Statement.pdf,found,https://www.wcept.org.nz/disclosures,Chairman's report: https://cdn.prod.website-files.com/65c3ea0c2c990f951a7c85ba/68a2812edcac979df162d652_Chairmans%20Annual%20Report%202024-2025.pdf
 West Coast Electric Power Trust,owner_trust,Westpower,2026,,trust_financial_statements,https://cdn.prod.website-files.com/65c3ea0c2c990f951a7c85ba/6a6bfcee5f4db4d871c5cc61_2026%20Financial%20Statement.pdf,found,https://www.wcept.org.nz/disclosures,Chairman's report: https://cdn.prod.website-files.com/65c3ea0c2c990f951a7c85ba/6a85086e78f30ed9cfbf22df_Chairmans%20Annual%20Report%202025-2026.pdf
 Trust Horizon,owner_trust,Horizon Networks,2024,,trust_annual_report,,to_find,,
-Trust Horizon,owner_trust,Horizon Networks,2025,,trust_annual_report,,to_find,,
+Trust Horizon,owner_trust,Horizon Networks,2025,,trust_financial_statements,https://static1.squarespace.com/static/5f62bca12478163ccd0516d1/t/68ae4f5da8230d2b77ad90b0/1756254045293/2025+TH+Consolidated+Financial+Statements+incorp+SoSP+with+Audit+Report.pdf,found,,Consolidated: includes Horizon Energy Distribution (Horizon Networks).
 Trust Horizon,owner_trust,Horizon Networks,2026,,trust_annual_report,,to_find,,
