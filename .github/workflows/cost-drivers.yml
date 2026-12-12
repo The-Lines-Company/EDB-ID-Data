@@ -1,0 +1,59 @@
+name: Cost drivers (terrain and vegetation)
+
+# Run by hand from the Actions tab. Exports the LENZ slope grid and the current
+# LCDB v6 land cover layer from Manaaki Whenua's LRIS portal (CC BY 4.0),
+# measures them over each zone substation supply area in geospatial/comcom/
+# and over each EDB's supply areas combined, and stores only the summaries in
+# geospatial/cost_drivers/ through a pull request that is merged straight away.
+# Needs the LRIS_API_KEY repository secret (query and exports scopes).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cost-drivers
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --require-hashes -r .github/requirements/cost-drivers.txt
+
+      - name: Build cost drivers
+        id: build
+        env:
+          LRIS_API_KEY: ${{ secrets.LRIS_API_KEY }}
+        run: python .github/scripts/build_cost_drivers.py
+
+      - name: Open and merge pull request
+        if: steps.build.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- geospatial/cost_drivers && [ -z "$(git ls-files --others --exclude-standard geospatial/cost_drivers)" ]; then
+            echo "No change to the cost driver files." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          BRANCH="cost-drivers-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add geospatial/cost_drivers
+          git commit -m "Cost drivers (slope and land cover) $(date -u +%Y-%m-%d)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Cost drivers (slope and land cover) $(date -u +%Y-%m-%d)" \
+            --body "Built by the Cost drivers workflow from LENZ slope and LCDB v6 (Manaaki Whenua, CC BY 4.0) over ComCom zone substation supply areas. See the run summary and geospatial/cost_drivers/manifest.csv." \
+          || { echo "Could not open the PR; branch $BRANCH is pushed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but not merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
