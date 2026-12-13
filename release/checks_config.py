@@ -67,6 +67,20 @@ TABLES = [
         "ranges": {"fy": (2024, 2026)},
     },
     {
+        "file": "annual_reports/metrics_long.csv",
+        "columns": ["edb_id_name", "fy", "metric", "value", "basis", "source_file", "page", "label_in_report"],
+        "unique": ["edb_id_name", "fy", "metric", "basis"],
+        "not_null": ["edb_id_name", "fy", "metric", "value", "source_file"],
+        "ranges": {"fy": (2024, 2026)},
+    },
+    {
+        "file": "annual_reports/ar_metrics_wide.csv",
+        "columns": ["edb_id_name", "fy", "basis", "discount_per_icp", "gearing_pct"],
+        "unique": ["edb_id_name", "fy", "basis"],
+        "ranges": {"discount_per_icp": (0, 1000), "discount_pct_of_lines_rev": (0, 30), "gearing_pct": (-100, 90),
+                   "equity_to_assets_pct": (10, 100)},
+    },
+    {
         "file": "community/council_community_measures.csv",
         "columns": ["council", "population", "households", "dwellings", "median_household_income"],
         "unique": ["council"],
@@ -154,6 +168,22 @@ def qsdep_crosscheck(ok, warn, err, load, resolve):
         ok(f, "QSDEP cross-check", f"all {len(c)} towns within 15 points of the median gap ({med:+.0f}%)")
 
 
+def ar_metrics_identity(ok, warn, err, load, resolve):
+    """Annual report figures: total assets equal liabilities plus equity, and every figure has a page or a note."""
+    m = load("annual_reports/metrics_long.csv")
+    w = m.pivot_table(index=["edb_id_name", "fy", "basis"], columns="metric", values="value", aggfunc="first")
+    x = w.dropna(subset=["total_assets", "total_liabilities", "total_equity"])
+    gap = (x["total_assets"] - x["total_liabilities"] - x["total_equity"]).abs()
+    bad = gap[gap > 2]
+    for k, g in bad.items():
+        err("annual_reports/metrics_long.csv", "balance sheet", f"{k}: assets differ from liabilities plus equity by {g:,.0f}")
+    nosrc = m[m["page"].isna() & m["note"].isna()]
+    for _, r in nosrc.iterrows():
+        err("annual_reports/metrics_long.csv", "source", f"{r.edb_id_name} FY{r.fy} {r.metric}: no page and no note")
+    if bad.empty and nosrc.empty:
+        ok("annual_reports/metrics_long.csv", "balance sheet", f"{len(x)} balance sheets add up; every figure sourced")
+
+
 def annual_report_register(ok, warn, err, load, resolve):
     """Every EDB has current owners adding to 100%, and the document register covers FY24-26."""
     own = load("annual_reports/ownership.csv")
@@ -179,7 +209,7 @@ def annual_report_register(ok, warn, err, load, resolve):
                                 else f"all {len(docs)} documents found")
 
 
-CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register]
+CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register, ar_metrics_identity]
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
@@ -195,5 +225,8 @@ BUNDLE = [
     "pricing/qsdep_prices.csv",
     "pricing/qsdep_town_map.csv",
     "pricing/qsdep_crosscheck_RY27.csv",
+    "annual_reports/ownership.csv",
+    "annual_reports/metrics_long.csv",
+    "annual_reports/ar_metrics_wide.csv",
     "dashboard/*.csv",
 ]

@@ -50,3 +50,49 @@ trusts (`owner_trust`).
   well.
 - **Ownership changes:** Firstlight (Clarus/Igneo to 30 July 2026, Powerco from 31 July 2026) and
   OtagoNet (100% The Power Company from November 2024).
+
+## Figures from the reports
+
+**`metrics_long.csv`**: one row per figure read from a report, in $000 (employees as a count).
+
+| Column | Meaning |
+|---|---|
+| `metric` | `revenue_total`, `line_revenue_gross`, `discount`, `npat`, `npat_continuing`, `total_assets`, `total_liabilities`, `total_equity`, `borrowings`, `cash`, `interest_paid`, `opcf`, `dividends_paid`, `employees` |
+| `basis` | `group` (consolidated accounts, which may include contracting, generation, fibre or other businesses) or `company` (the network company alone, where the report gives it) |
+| `source_file`, `source_url`, `page`, `label_in_report` | Where the figure is: the stored PDF (private repo), its public link, the page and the line label |
+| `note` | How to read it. Figures with no page are sums of two lines (for example current plus non-current borrowings); the note names the lines and page |
+
+How the figures were read:
+
+- The latest report supplies the current year and the prior year. Restated comparatives are used where a later report re-presents an earlier year (Electra and EIL after asset sales, Orion and Vector reclassifications).
+- Every figure is checked to sit on a line with the matching label in its report. 186 comparatives were also matched against the same year's own report.
+- `discount` is the network's discount or rebate to consumers excluding GST, as reported. Some networks show it as an amount paid in the year and others as an amount accrued for payment the next year; the note says which.
+- `borrowings` is interest-bearing debt excluding lease liabilities.
+- `dividends_paid` is cash paid to shareholders in the year.
+
+The extraction code and the record of each figure are in the private EDB-Annual-Reports-raw repo
+(`extraction/`), next to the PDFs.
+
+**`ar_metrics_wide.csv`**: built by `build_ar_metrics.py`, one row per network, year and basis.
+
+| Measure | Definition |
+|---|---|
+| `discount_per_icp` | Discount ($) divided by ID average ICPs |
+| `discount_pct_of_lines_rev` | Discount as a share of ID line charge revenue plus the discount (lines revenue before discount) |
+| `dividends_per_icp` | Dividends paid ($) per ID ICP. For group accounts this includes dividends funded by non-network businesses |
+| `net_debt` | Borrowings less cash |
+| `gearing_pct` | Net debt / (net debt + equity). Book equity, so revalued networks show lower gearing than on a regulatory (RAB) basis |
+| `debt_to_equity` | Borrowings / equity |
+| `cash_interest_cover` | (Operating cash flow + interest paid) / interest paid |
+| `ocf_to_net_debt_pct` | Operating cash flow / net debt; a proxy for FFO to debt, as operating cash flow includes working capital movements |
+| `npat_to_equity_pct`, `equity_to_assets_pct` | Book returns and equity share |
+| `community_return_per_icp` | Network discounts and rebates per ICP for now. Trust distributions to consumers are added once the trust reports are read |
+
+**Gaps:**
+
+- Powerco's integrated reports have no full financial statements.
+- OtagoNet sits inside The Power Company group from November 2024.
+- Orion's and Top Energy's borrowings are not yet split out from other liabilities.
+- MainPower's interest paid is not yet recorded.
+- Network Tasman only has FY24.
+- Alpine, Aurora, Unison, Network Waitaki and others are waiting on reports.
