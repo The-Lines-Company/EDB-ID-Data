@@ -53,6 +53,13 @@ TABLES = [
         "ranges": {"total_gross": (300, 8000), "cents_per_kwh_gross": (3, 100), "fixed_share": (0, 1)},
     },
     {
+        "file": "dpp/compliance_documents.csv",
+        "columns": ["edb_id_name", "ry", "statement", "regime", "url", "status", "listing_page"],
+        "unique": ["edb_id_name", "ry", "statement"],
+        "not_null": ["edb_id_name", "ry", "statement", "status"],
+        "ranges": {"ry": (2025, 2030)},
+    },
+    {
         "file": "dpp/dpp4_edbs.csv",
         "columns": ["edb_id_name", "dpp4_name", "regulation", "dpp4_from"],
         "unique": ["edb_id_name"],

@@ -24,3 +24,11 @@ Notes:
   statement, not in information disclosure, so a raw figure above the limit does not by itself mean a breach.
 - Draft decisions not yet in the determination (Firstlight quality standards variation, OtagoNet catastrophic
   event reopener) are not reflected.
+
+## Compliance statements
+
+`compliance_documents.csv` lists each non-exempt EDB's annual compliance statement (after the year: assessed
+SAIDI/SAIFI against the standards, quality incentive, revenue wash-up) and annual price-setting compliance
+statement (before the year: forecast revenue from prices against forecast allowable revenue), RY25-RY27.
+`status` is found (URL known), manual (download by hand) or to_find. The PDFs are fetched into the private
+EDB-Regulatory-raw repo; extracted figures will go in `dpp4_compliance.csv`.
