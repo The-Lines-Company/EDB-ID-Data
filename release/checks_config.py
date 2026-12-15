@@ -78,7 +78,7 @@ TABLES = [
         "columns": ["edb_id_name", "fy", "basis", "discount_per_icp", "gearing_pct"],
         "unique": ["edb_id_name", "fy", "basis"],
         "ranges": {"discount_per_icp": (0, 1000), "discount_pct_of_lines_rev": (0, 30), "gearing_pct": (-100, 90),
-                   "equity_to_assets_pct": (10, 100)},
+                   "equity_to_assets_pct": (5, 100)},  # Powerco carries shareholder loans outside equity (about 10%)
     },
     {
         "file": "community/council_community_measures.csv",

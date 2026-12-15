@@ -88,11 +88,17 @@ The extraction code and the record of each figure are in the private EDB-Annual-
 | `npat_to_equity_pct`, `equity_to_assets_pct` | Book returns and equity share |
 | `community_return_per_icp` | Network discounts and rebates per ICP for now. Trust distributions to consumers are added once the trust reports are read |
 
+**Notes on particular networks:**
+
+- Powerco: borrowings exclude related party (shareholder) loans, about $350m to $390m, which are shown in the note. Its equity share of assets is about 10% to 13% partly for that reason. The FY24 to FY26 statements are scanned images and were read by OCR.
+- Wellington Electricity's year ends 31 December, so FY25 is calendar 2025.
+- Aurora, Vector and Marlborough Lines years end 30 June.
+- Unison and Alpine give no network discount in their own accounts; the owner trusts (HBPCT and LineTrust South Canterbury) make the payment to consumers.
+- The Power Company's FY25 report prints term loans of 355,482, which does not add to its own non-current total; the FY26 comparative of 335,482 is used.
+
 **Gaps:**
 
-- Powerco's integrated reports have no full financial statements.
+- Firstlight, Horizon and Nelson Electricity: no company figures yet.
 - OtagoNet sits inside The Power Company group from November 2024.
-- Orion's and Top Energy's borrowings are not yet split out from other liabilities.
-- MainPower's interest paid is not yet recorded.
-- Network Tasman only has FY24.
-- Alpine, Aurora, Unison, Network Waitaki and others are waiting on reports.
+- Wellington Electricity FY26 (calendar 2026) is due around April 2027.
+- Trust reports (distributions to consumers) are not yet read.
