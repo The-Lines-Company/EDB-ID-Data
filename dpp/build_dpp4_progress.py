@@ -7,7 +7,7 @@ Caveats written into the output:
 - Opex and commissioned assets are compared with the determination's nominal forecasts. The IRIS
   restates those for actual CPI; that adjustment is not made here.
 - Reliability: assessed SAIDI/SAIFI (major events capped, as the standards measure them) come from each EDB's
-  annual compliance statement (dpp/dpp4_compliance.csv) where held; raw disclosed Class C and Class B
+  annual compliance statement (dpp/dpp_compliance.csv) where held; raw disclosed Class C and Class B
   SAIDI/SAIFI are kept alongside.
 """
 import pandas as pd
@@ -20,7 +20,7 @@ m = pd.read_csv(D.parent / "edb_metrics_wide.csv")
 m = m.rename(columns={"edb": "edb_id_name", "yr": "ry"})[["edb_id_name", "ry", "opex", "assets_commissioned", "saidi_b", "saidi_c", "saifi_b", "saifi_c"]]
 x = al.merge(m, on=["edb_id_name", "ry"], how="inner").merge(q, on="edb_id_name", suffixes=("", "_q"))
 x = x[x.forecast_opex_nominal_000.notna() & x.opex.notna()]
-c = pd.read_csv(D / "dpp4_compliance.csv")
+c = pd.read_csv(D / "dpp_compliance.csv")
 c = c[c.regime == "DPP4"][["edb_id_name", "ry", "unplanned_saidi_assessed", "unplanned_saifi_assessed", "planned_saidi_assessed",
                            "planned_saifi_assessed", "quality_incentive_adj_000", "actual_allowable_revenue_000", "actual_revenue_000", "washup_accrual_000"]]
 x = x.merge(c, on=["edb_id_name", "ry"], how="left")

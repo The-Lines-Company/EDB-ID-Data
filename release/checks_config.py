@@ -60,8 +60,8 @@ TABLES = [
         "ranges": {"ry": (2025, 2030)},
     },
     {
-        "file": "dpp/dpp4_compliance.csv",
-        "columns": ["edb_id_name", "ry", "regime", "unplanned_saidi_assessed", "unplanned_saifi_assessed", "pages", "source_url"],
+        "file": "dpp/dpp_compliance.csv",
+        "columns": ["edb_id_name", "ry", "regime", "unplanned_saidi_assessed", "unplanned_saifi_assessed", "unplanned_saidi_limit", "unplanned_saifi_limit", "pages", "source_url"],
         "unique": ["edb_id_name", "ry"],
         "not_null": ["edb_id_name", "ry", "regime", "unplanned_saidi_assessed", "unplanned_saifi_assessed", "pages"],
         "ranges": {"ry": (2025, 2030), "unplanned_saidi_assessed": (0, 800), "unplanned_saifi_assessed": (0, 10)},
