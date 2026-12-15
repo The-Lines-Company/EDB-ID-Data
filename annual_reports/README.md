@@ -6,7 +6,7 @@ financial metrics that aren't in information disclosure. ID has no dividends, an
 and Westpower report material discretionary discounts in Schedule 5a.
 
 Coverage is FY24 to FY26. FY means the year ending 31 March, except Aurora Energy, Vector and
-Marlborough Lines, which end on 30 June.
+Marlborough Lines, which end on 30 June, and Wellington Electricity, which ends on 31 December.
 
 ## Files
 
@@ -28,7 +28,7 @@ trusts (`owner_trust`).
 |---|---|
 | `doc_type` | `annual_report`, `financial_statements`, `group_annual_report`, `integrated_report`, `trust_annual_report`, `trust_annual_review`, `trust_financial_statements` |
 | `url` | Direct link to the document, where found |
-| `status` | `found` or `to_find` |
+| `status` | `found` (link works for the fetch), `manual` (downloaded by hand, no direct link) or `to_find` |
 | `listing_page` | The page where the entity lists its reports, where known |
 
 ## How it's used
