@@ -31,4 +31,4 @@ Notes:
 SAIDI/SAIFI against the standards, quality incentive, revenue wash-up) and annual price-setting compliance
 statement (before the year: forecast revenue from prices against forecast allowable revenue), RY25-RY27.
 `status` is found (URL known), manual (download by hand) or to_find. The PDFs are fetched into the private
-EDB-Regulatory-raw repo; extracted figures will go in `dpp4_compliance.csv`.
+EDB-Regulatory-raw repo; extracted figures are in `dpp4_compliance.csv`: planned and unplanned SAIDI/SAIFI assessed values, quality incentive adjustment, actual allowable revenue, actual revenue and wash-up accrual, each with the page it was read from (`compliance_build.py` in EDB-Regulatory-raw checks every figure appears on that page). RY26 so far for TLC, Top Energy, Orion, Powerco, Network Tasman, OtagoNet and Aurora (CPP year).
