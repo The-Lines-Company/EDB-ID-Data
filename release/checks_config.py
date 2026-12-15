@@ -53,6 +53,41 @@ TABLES = [
         "ranges": {"total_gross": (300, 8000), "cents_per_kwh_gross": (3, 100), "fixed_share": (0, 1)},
     },
     {
+        "file": "dpp/dpp4_edbs.csv",
+        "columns": ["edb_id_name", "dpp4_name", "regulation", "dpp4_from"],
+        "unique": ["edb_id_name"],
+        "not_null": ["edb_id_name", "dpp4_name", "regulation", "dpp4_from"],
+        "ranges": {"dpp4_from": (2026, 2030)},
+    },
+    {
+        "file": "dpp/dpp4_quality.csv",
+        "columns": ["edb_id_name", "unplanned_saidi_limit", "unplanned_saifi_limit", "unplanned_saidi_target", "planned_saidi_accum_limit_5yr", "url"],
+        "unique": ["edb_id_name"],
+        "not_null": ["edb_id_name", "unplanned_saidi_limit", "unplanned_saifi_limit", "unplanned_saidi_target", "incentive_rate_per_min"],
+        "ranges": {"unplanned_saidi_limit": (10, 600), "unplanned_saifi_limit": (0.2, 8), "unplanned_saidi_target": (5, 500)},
+    },
+    {
+        "file": "dpp/dpp4_revenue.csv",
+        "columns": ["edb_id_name", "fnar_first_year_000", "x_factor_pct", "url"],
+        "unique": ["edb_id_name"],
+        "not_null": ["edb_id_name", "fnar_first_year_000", "x_factor_pct"],
+        "ranges": {"x_factor_pct": (-20, 5), "fnar_first_year_000": (5000, 1000000)},
+    },
+    {
+        "file": "dpp/dpp4_allowances.csv",
+        "columns": ["edb_id_name", "ry", "forecast_opex_nominal_000", "forecast_vca_nominal_000"],
+        "unique": ["edb_id_name", "ry"],
+        "not_null": ["edb_id_name", "ry"],
+        "ranges": {"ry": (2026, 2030), "forecast_opex_nominal_000": (1000, 500000), "forecast_vca_nominal_000": (1000, 600000)},
+    },
+    {
+        "file": "dpp/dpp4_progress.csv",
+        "columns": ["edb_id_name", "ry", "opex_actual_000", "opex_allowance_000", "saidi_c_raw", "unplanned_saidi_limit"],
+        "unique": ["edb_id_name", "ry"],
+        "not_null": ["edb_id_name", "ry", "opex_allowance_000"],
+        "ranges": {"opex_vs_allowance_pct": (-60, 100)},
+    },
+    {
         "file": "annual_reports/ownership.csv",
         "columns": ["edb_id_name", "owner_name", "owner_type", "share_pct", "period_from", "period_to", "source_url"],
         "unique": ["edb_id_name", "owner_name", "period_from"],
@@ -213,6 +248,11 @@ CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, an
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
+    "dpp/dpp4_edbs.csv",
+    "dpp/dpp4_quality.csv",
+    "dpp/dpp4_revenue.csv",
+    "dpp/dpp4_allowances.csv",
+    "dpp/dpp4_progress.csv",
     "edb_metrics_wide.csv",
     "metric_definitions.csv",
     "peer_groups.csv",
