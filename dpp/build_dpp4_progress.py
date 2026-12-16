@@ -4,8 +4,12 @@ Inputs: dpp/dpp4_allowances.csv, dpp/dpp4_quality.csv (from the determination) a
 (information disclosure). Output: dpp/dpp4_progress.csv, one row per EDB and disclosed DPP4 year.
 
 Caveats written into the output:
-- Opex and commissioned assets are compared with the determination's nominal forecasts. The IRIS
-  restates those for actual CPI; that adjustment is not made here.
+- Opex and commissioned assets are compared with the determination's nominal forecasts, and opex also in
+  constant 2024 dollars: actual opex deflated with the DPP4 opex escalator rebuilt from outturn indices,
+  the allowance with ComCom's own forecast escalators (price_indices/dpp4_inflators.csv). The difference
+  between the two is the inflation effect: how much more (or less) nominal allowance the same constant
+  allowance would be worth at actual input-price inflation. Commissioned assets are deflated with All-Groups
+  CGPI + 0.8%; the allowance is not, as ComCom's CGPI forecast is not held.
 - Reliability: assessed SAIDI/SAIFI (major events capped, as the standards measure them) come from each EDB's
   annual compliance statement (dpp/dpp_compliance.csv) where held; raw disclosed Class C and Class B
   SAIDI/SAIFI are kept alongside.
@@ -20,6 +24,8 @@ m = pd.read_csv(D.parent / "edb_metrics_wide.csv")
 m = m.rename(columns={"edb": "edb_id_name", "yr": "ry"})[["edb_id_name", "ry", "opex", "assets_commissioned", "saidi_b", "saidi_c", "saifi_b", "saifi_c"]]
 x = al.merge(m, on=["edb_id_name", "ry"], how="inner").merge(q, on="edb_id_name", suffixes=("", "_q"))
 x = x[x.forecast_opex_nominal_000.notna() & x.opex.notna()]
+inf = pd.read_csv(D.parent / "price_indices" / "dpp4_inflators.csv").set_index("ry")
+x["oi_act"], x["oi_dec"], x["ci_act"] = x.ry.map(inf.opex_index_actual), x.ry.map(inf.opex_index_decision), x.ry.map(inf.capex_index_actual)
 c = pd.read_csv(D / "dpp_compliance.csv")
 c = c[c.regime == "DPP4"][["edb_id_name", "ry", "unplanned_saidi_assessed", "unplanned_saifi_assessed", "planned_saidi_assessed",
                            "planned_saifi_assessed", "quality_incentive_adj_000", "actual_allowable_revenue_000", "actual_revenue_000", "washup_accrual_000"]]
@@ -28,7 +34,10 @@ out = pd.DataFrame({
     "edb_id_name": x.edb_id_name, "ry": x.ry,
     "opex_actual_000": x.opex.round(0), "opex_allowance_000": x.forecast_opex_nominal_000,
     "opex_vs_allowance_pct": ((x.opex / x.forecast_opex_nominal_000 - 1) * 100).round(1),
-    "commissioned_actual_000": x.assets_commissioned.round(0), "commissioned_allowance_000": x.forecast_vca_nominal_000,
+    "opex_actual_2024_000": (x.opex / x.oi_act).round(0), "opex_allowance_2024_000": (x.forecast_opex_nominal_000 / x.oi_dec).round(0),
+    "opex_real_vs_allowance_pct": (((x.opex / x.oi_act) / (x.forecast_opex_nominal_000 / x.oi_dec) - 1) * 100).round(1),
+    "opex_inflation_effect_000": (x.forecast_opex_nominal_000 / x.oi_dec * x.oi_act - x.forecast_opex_nominal_000).round(0),
+    "commissioned_actual_000": x.assets_commissioned.round(0), "commissioned_actual_2024_000": (x.assets_commissioned / x.ci_act).round(0), "commissioned_allowance_000": x.forecast_vca_nominal_000,
     "commissioned_vs_allowance_pct": ((x.assets_commissioned / x.forecast_vca_nominal_000 - 1) * 100).round(1),
     "saidi_c_raw": x.saidi_c.round(1), "unplanned_saidi_target": x.unplanned_saidi_target, "unplanned_saidi_limit": x.unplanned_saidi_limit,
     "saidi_c_raw_vs_limit_pct": ((x.saidi_c / x.unplanned_saidi_limit - 1) * 100).round(0),
@@ -42,7 +51,7 @@ out = pd.DataFrame({
     "actual_allowable_revenue_000": x.actual_allowable_revenue_000, "actual_revenue_000": x.actual_revenue_000,
     "revenue_under_allowable_pct": ((x.actual_revenue_000 / x.actual_allowable_revenue_000 - 1) * 100).round(1),
     "washup_accrual_000": x.washup_accrual_000,
-    "note": "Assessed SAIDI/SAIFI from annual compliance statements where held; raw disclosed SAIDI/SAIFI, not the assessed values (major events not capped); opex and VCA allowances nominal, not CPI-adjusted",
+    "note": "Assessed SAIDI/SAIFI from annual compliance statements where held; raw disclosed SAIDI/SAIFI, not the assessed values (major events not capped); opex compared nominal and in constant 2024 dollars on the DPP4 opex escalator (60% LCI, 40% PPI, +0.3% pa); VCA allowance nominal only",
 })
 out.sort_values(["ry", "edb_id_name"]).to_csv(D / "dpp4_progress.csv", index=False, lineterminator="\r\n")
 print(out.to_string(index=False))
