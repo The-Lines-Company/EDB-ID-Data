@@ -7,6 +7,8 @@ in the latest period), yoy_jump (warn on year-on-year moves), total_row (parts
 should add up to a total row), fresh (warn when the latest period is old).
 """
 
+import pandas as pd
+
 REPO = "EDB-ID-Data"
 
 PCT = (0, 100)
@@ -163,6 +165,12 @@ TABLES += [
         "not_null": ["edb_id_name", "tariff_id"],
         "coverage": {"column": "edb_id_name", "at_least": 28},
     },
+    {
+        "file": "comcom_groupings.csv",
+        "columns": ["edb_id_name", "scheme", "group", "group_order", "source", "data_year", "as_at", "assigned_by"],
+        "unique": ["edb_id_name", "scheme", "data_year"],
+        "not_null": ["edb_id_name", "scheme", "group", "group_order", "source", "data_year", "as_at", "assigned_by"],
+    },
 ]
 
 MANIFESTS = [
@@ -258,10 +266,35 @@ def annual_report_register(ok, warn, err, load, resolve):
                                 else f"all {len(docs)} documents found")
 
 
-CUSTOM = [every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register, ar_metrics_identity]
+def comcom_groupings_complete(ok, warn, err, load, resolve):
+    """Each Commerce Commission grouping scheme covers every EDB in the metrics file, once, for the latest data year."""
+    g = load("comcom_groupings.csv")
+    g = g[g["data_year"] == g["data_year"].max()]
+    edbs = set(load("edb_metrics_wide.csv")["edb"])
+    for scheme, rows in g.groupby("scheme"):
+        gap = sorted(edbs - set(rows["edb_id_name"]))
+        extra = sorted(set(rows["edb_id_name"]) - edbs)
+        if gap or extra:
+            err("comcom_groupings.csv", scheme, f"missing: {', '.join(gap) or 'none'}; unknown names: {', '.join(extra) or 'none'}")
+        else:
+            ok("comcom_groupings.csv", scheme, f"all {len(edbs)} EDB series grouped ({rows['group'].nunique()} groups)")
+    old = pd.Timestamp.today() - pd.Timestamp(g["as_at"].max())
+    if old.days > 400:
+        warn("comcom_groupings.csv", "fresh", f"groupings taken {old.days} days ago; recheck the PAT for a newer data year")
+    reg = g[g["scheme"] == "Regulation type"].set_index("edb_id_name")["group"]
+    dpp = set(load("dpp/dpp4_edbs.csv")["edb_id_name"])
+    pq = set(reg[reg == "Price-quality regulated"].index) - {"Network Tasman", "Nelson Electricity"}
+    diff = sorted(pq ^ dpp)
+    (warn if diff else ok)("comcom_groupings.csv", "regulation vs DPP4",
+                           f"differs from dpp/dpp4_edbs.csv for: {', '.join(diff)}" if diff
+                           else "price-quality regulated EDBs match dpp/dpp4_edbs.csv")
+
+
+CUSTOM = [comcom_groupings_complete, every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register, ar_metrics_identity]
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
+    "comcom_groupings.csv",
     "dpp/dpp4_edbs.csv",
     "dpp/dpp4_quality.csv",
     "dpp/dpp4_revenue.csv",
