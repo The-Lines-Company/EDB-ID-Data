@@ -78,13 +78,14 @@ The methods agree on the core, and Marlborough Lines and Top Energy are the memb
 ## Known limitations
 
 - **Terrain is not captured.** The Schedule 9c remote/rugged classification is self-assessed and not applied consistently (Top Energy reports 0.1% of overhead circuit as remote or rugged, Scanpower none, TLC 16%, OtagoNet 69%), so it is not used. Differences in terrain and climate within the group should be considered when reading the results, particularly for reliability and vegetation costs.
-- **Regulatory status.** Exempt and non-exempt EDBs face different quality incentives. Exempt status is not in the ID dataset; a mapping file will be added for the reliability overlay.
+- **Regulatory status.** Exempt and non-exempt EDBs face different quality incentives. Exempt status is not in the ID dataset; it is taken from `dpp/dpp4_edbs.csv` and the Commission's Regulation type grouping in `comcom_groupings.csv`, which agree.
 - **Shared management.** The Power Company is managed by PowerNet. With OtagoNet excluded on growth, the group no longer contains two PowerNet-managed networks.
 
 ## Other groupings
 
 - **Small rural overlay** (`small_rural` in `peer_groups.csv`): the default group plus Centralines, Scanpower and Buller Electricity, for scale-sensitive measures such as non-network opex.
-- **Reliability overlay:** the default group restricted to non-exempt EDBs (pending the exempt-status mapping).
+- **Reliability overlay:** the default group restricted to non-exempt EDBs (status from `comcom_groupings.csv`).
+- **Commerce Commission groupings** (`comcom_groupings.csv`, see `comcom_groupings.md`): the Commission's own Size & Characteristic and Regulation type groupings from its Performance Accessibility Tool, to show how the regulator is likely to see TLC's peers.
 - **Ownership overlay:** trust, council and private/listed; to be defined with the annual report layer.
 - **Custom selection:** available in every dashboard; it does not change the default.
 
