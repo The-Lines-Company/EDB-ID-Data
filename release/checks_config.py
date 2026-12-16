@@ -320,6 +320,7 @@ BUNDLE = [
     "peer_groups.csv",
     "price_indices/statsnz_quarterly.csv",
     "pricing/annual_charge_8000kWh_RY27.csv",
+    "pricing/net_cost_8000kWh_RY27.csv",
     "pricing/tariffs_RY27_residential.csv",
     "pricing/tou_band_summary_RY27.csv",
     "community/council_community_measures.csv",
