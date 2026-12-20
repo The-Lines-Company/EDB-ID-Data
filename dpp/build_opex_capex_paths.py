@@ -4,8 +4,8 @@ constant 2024 dollars on the DPP4 escalators (price_indices/dpp4_inflators.csv).
 Actuals: information disclosure (edb_metrics_wide.csv), deflated with the escalators rebuilt from outturn
 Stats NZ indices (opex: 60% LCI + 40% PPI + 0.3% pa; commissioned assets: All-Groups CGPI + 0.8% pa).
 Allowances: DPP4 forecast opex and value of commissioned assets (nominal). Opex allowances are deflated with
-ComCom's forecast escalators (Attachment C, Table C16), which returns ComCom's constant 2024 allowance; the
-commissioned-asset allowance is left nominal only until ComCom's CGPI forecast is held.
+ComCom's own opex index and commissioned-asset allowances with its capex index (DPP4 Input cost inflators model),
+which returns ComCom's constant 2024 allowances.
 Output: dpp/opex_capex_paths.csv
 """
 import pandas as pd
@@ -24,7 +24,7 @@ out = pd.DataFrame({
     "opex_000": x.opex.round(0), "opex_2024_000": (x.opex / x.ry.map(inf.opex_index_actual)).round(0),
     "opex_allowance_000": x.forecast_opex_nominal_000, "opex_allowance_2024_000": (x.forecast_opex_nominal_000 / x.ry.map(inf.opex_index_decision)).round(0),
     "commissioned_000": x.assets_commissioned.round(0), "commissioned_2024_000": (x.assets_commissioned / x.ry.map(inf.capex_index_actual)).round(0),
-    "commissioned_allowance_000": x.forecast_vca_nominal_000,
+    "commissioned_allowance_000": x.forecast_vca_nominal_000, "commissioned_allowance_2024_000": (x.forecast_vca_nominal_000 / x.ry.map(inf.capex_index_decision)).round(0),
 })
 out.sort_values(["edb_id_name", "ry"]).to_csv(D / "opex_capex_paths.csv", index=False, lineterminator="\r\n")
 print(out[out.edb_id_name == "The Lines Company"].to_string(index=False))
