@@ -119,7 +119,8 @@ Pick the deflator by the question being asked, and say which one was used:
 
 ## Sources, licences and attribution
 
-Cite the original publisher whenever figures from this repository are used.
+TLC's own data and documents are CC BY 4.0 and the code is MIT (`LICENSE-DATA.md`, `LICENSE`). Third-party
+data keeps its own terms below. Cite the original publisher whenever figures from this repository are used.
 
 | Data | Publisher | Licence and attribution |
 |---|---|---|
