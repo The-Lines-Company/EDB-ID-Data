@@ -7,13 +7,47 @@ income, tenure, heating, dwelling condition, population).
 
 Community and socioeconomic measures for each district council (67 councils
 plus a New Zealand row): population, age, tenure, rent, heating, damp and mould,
-household income, occupancy and dwelling growth. Every household in a council is
-included, whichever network serves it, so no network boundaries are involved.
-Built by `community/build_council_measures.py` from the files in `census2023/`.
-NZDep2023 columns are left out here because the University of Otago states no
-licence for republishing; they are in the private repo's version.
+household income, occupancy, dwelling growth and NZDep2023 (share of people in
+deciles 9 and 10, and mean score). Every household in a council is included,
+whichever network serves it, so no network boundaries are involved. Built by
+`community/network/build_edb_measures.py` alongside the network measures, so
+the two use identical definitions.
 
-Source: Stats NZ 2023 Census, licensed CC BY 4.0.
+Sources: Stats NZ 2023 Census (CC BY 4.0); NZDep2023 (see `nzdep/`).
+
+## network/
+
+The same measures by EDB, from each 2023 SA1 assigned to the network covering
+most of its area, using ENA's network boundaries (`../geospatial/ena/`).
+
+- `sa1_2023_to_edb.csv`: each SA1's EDB, with a flag (`clean`, `split`,
+  `mostly_outside`, `outside_all`), area shares and 2023 Census population,
+  households and dwellings. `sa1_2023_edb_shares.csv` has the area in each EDB
+  for SA1s that straddle a boundary. Built by `build_sa1_edb.py`.
+- `edb_census2023_summary.csv`: totals by EDB.
+- `edb_community_measures.csv` (one row per EDB plus an "NZ (all EDBs)" row),
+  `edb_council_community_measures.csv` (each network's slice of each council)
+  and `edb_community_measures_definitions.csv` (definition, census variables,
+  base and caveat for every column). Built by `build_edb_measures.py`.
+- `edb_gdp_estimate.csv`, `edb_council_gdp_estimate.csv`: indicative GDP for
+  each EDB's area, apportioning MBIE district GDP by the EDB's share of each
+  district's usual residents (a rough proxy for where output is produced).
+  Built by `build_edb_gdp_estimate.py`.
+
+Run the scripts from the repo root, in that order. Assigning whole SA1s means
+networks with many split SA1s (check the flags) carry more uncertainty.
+
+Sources: Electricity Networks Aotearoa network boundaries (CC BY-ND 4.0,
+published with ENA's agreement, December 2026; attribute ENA), Stats NZ 2023
+Census (CC BY 4.0), NZDep2023 (cited below), MBIE MTAGDP (CC BY 4.0).
+
+## nzdep/
+
+NZDep2023 index of deprivation by SA1 (`NZDep2023_SA1.txt`), downloaded by
+hand from the University of Otago (the site refuses automated downloads); the
+manifest records the source and SHA-256. Cite as: Atkinson J, Salmond C,
+Crampton P (2024). NZDep2023 Index of Deprivation. Wellington: University of
+Otago.
 
 ## council_gdp.csv and mtagdp/
 
@@ -50,5 +84,4 @@ fetches just the named datasets, so the large boundary file isn't re-downloaded.
 
 Source: Stats NZ, licensed under CC BY 4.0.
 
-The SA1-to-EDB concordance is built from ENA network boundaries and is kept in
-the private EDB-Licensed-Data repo until ENA agrees to publication.
+The SA1-to-EDB concordance built from these and ENA's boundaries is in `network/`.

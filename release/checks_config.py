@@ -152,12 +152,53 @@ TABLES = [
     },
     {
         "file": "community/council_community_measures.csv",
-        "columns": ["council", "population", "households", "dwellings", "median_household_income"],
+        "columns": ["council", "population", "households", "dwellings", "median_household_income", "pct_population_nzdep_9_10"],
         "unique": ["council"],
         "rows": (60, 75),
         "ranges": {"pct_*": PCT},
         "total_row": {"column": "council", "label": "New Zealand", "sum_columns": ["population", "households", "dwellings"],
                       "tolerance_pct": 0.5},
+    },
+    {
+        "file": "community/network/sa1_2023_to_edb.csv",
+        "columns": ["sa1", "edb", "flag", "primary_share", "population", "households", "dwellings"],
+        "rows": (33164, 33164),
+        "unique": ["sa1"],
+        "ranges": {"primary_share": (0, 1), "covered_share": (0, 1)},
+    },
+    {
+        "file": "community/network/edb_community_measures.csv",
+        "columns": ["edb", "population", "households", "dwellings", "pct_empty", "median_household_income",
+                    "pct_population_nzdep_9_10"],
+        "unique": ["edb"],
+        "rows": (30, 32),
+        "ranges": {"pct_*": PCT},
+        "total_row": {"column": "edb", "label": "NZ (all EDBs)", "sum_columns": ["population", "households", "dwellings"],
+                      "tolerance_pct": 0.5},
+    },
+    {
+        "file": "community/network/edb_council_community_measures.csv",
+        "columns": ["edb", "council", "population", "households"],
+        "unique": ["edb", "council"],
+        "ranges": {"pct_*": PCT},
+    },
+    {
+        "file": "community/network/edb_gdp_estimate.csv",
+        "columns": ["edb", "gdp_m_est", "gdp_per_resident_est"],
+        "unique": ["edb"],
+        "ranges": {"gdp_m_est": (1, 500_000), "gdp_per_resident_est": (10_000, 300_000)},
+    },
+    {
+        "file": "community/network/edb_community_measures_definitions.csv",
+        "columns": ["column", "definition", "base", "caveat"],
+        "unique": ["column"],
+        "not_null": ["column", "definition"],
+    },
+    {
+        "file": "governance/source_register.csv",
+        "columns": ["dataset", "repo", "path", "publisher", "licence", "publication", "refresh", "owner"],
+        "unique": ["dataset"],
+        "not_null": ["dataset", "repo", "licence", "publication", "owner"],
     },
     {
         "file": "community/council_gdp.csv",
@@ -198,7 +239,36 @@ MANIFESTS = [
     {"manifest": "community/census2023/manifest.csv", "file_column": "file", "sha_column": "sha256"},
     {"manifest": "community/mtagdp/manifest.csv", "file_column": "file", "sha_column": "sha256"},
     {"manifest": "pricing/qsdep/manifest.csv", "file_column": "file", "sha_column": "sha256", "base": "pricing/qsdep"},
+    {"manifest": "geospatial/ena/manifest.csv", "file_column": "file", "sha_column": "sha256"},
+    {"manifest": "community/nzdep/manifest.csv", "file_column": "file", "sha_column": "sha256"},
 ]
+
+
+def council_split_adds_up(ok, warn, err, load, resolve):
+    """Each EDB's council slices add up to its network total."""
+    f = "community/network/edb_council_community_measures.csv"
+    ec = load(f).groupby("edb")[["households", "population"]].sum()
+    e = load("community/network/edb_community_measures.csv").set_index("edb")
+    bad = [f"{edb} {c} {r[c]:,.0f} vs {e.loc[edb, c]:,.0f}" for edb, r in ec.iterrows() if edb in e.index
+           for c in ("households", "population") if abs(r[c] - e.loc[edb, c]) > 1]
+    (err if bad else ok)(f, "adds up to network totals", "; ".join(bad[:5]) if bad else f"{len(ec)} networks match")
+
+
+def concordance_flags_valid(ok, warn, err, load, resolve):
+    """Concordance flags are one of the four known values."""
+    f = "community/network/sa1_2023_to_edb.csv"
+    extra = set(load(f)["flag"].dropna()) - {"clean", "split", "mostly_outside", "outside_all"}
+    (err if extra else ok)(f, "flags", f"unknown flags: {extra}" if extra else "")
+
+
+def register_covers_repo_data(ok, warn, err, load, resolve):
+    """Every data folder or file in this repo appears in the source register."""
+    paths = " ".join(load("governance/source_register.csv")["path"].astype(str))
+    expect = ["geospatial/ena", "community/nzdep", "community/network", "EDB_ID_Full_", "geospatial/comcom",
+              "price_indices/", "pricing/", "community/census2023", "community/mtagdp", "im_standard_lives.csv"]
+    missing = [p for p in expect if p not in paths]
+    (warn if missing else ok)("governance/source_register.csv", "coverage",
+                              f"not in register: {', '.join(missing)}" if missing else "all known data paths registered")
 
 
 def every_metric_defined(ok, warn, err, load, resolve):
@@ -309,7 +379,7 @@ def comcom_groupings_complete(ok, warn, err, load, resolve):
                            else "price-quality regulated EDBs match dpp/dpp4_edbs.csv")
 
 
-CUSTOM = [comcom_groupings_complete, every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register, ar_metrics_identity]
+CUSTOM = [council_split_adds_up, concordance_flags_valid, register_covers_repo_data, comcom_groupings_complete, every_metric_defined, pricing_covers_active_edbs, qsdep_crosscheck, annual_report_register, ar_metrics_identity]
 
 # Files a release bundles for approved pages (dashboard-ready outputs, not raw sources)
 BUNDLE = [
@@ -331,6 +401,12 @@ BUNDLE = [
     "pricing/tariffs_RY27_residential.csv",
     "pricing/tou_band_summary_RY27.csv",
     "community/council_community_measures.csv",
+    "community/network/edb_community_measures.csv",
+    "community/network/edb_community_measures_definitions.csv",
+    "community/network/edb_council_community_measures.csv",
+    "community/network/edb_gdp_estimate.csv",
+    "community/network/edb_council_gdp_estimate.csv",
+    "governance/source_register.csv",
     "community/council_gdp.csv",
     "pricing/qsdep_prices.csv",
     "pricing/qsdep_town_map.csv",

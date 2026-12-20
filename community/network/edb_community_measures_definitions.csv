@@ -1,0 +1,26 @@
+column,definition,census_variables,base,caveat
+sa1s,Count of 2023 SA1s assigned to the EDB,,,SA1s assigned whole to the EDB covering most of their area (ENA boundaries)
+population,"Census usually resident population, 2023",VAR_1_3,Usually resident population,"People counted where they usually live, not where they were on census night"
+households,"Households in occupied private dwellings, 2023",VAR_4_3,Households,
+dwellings,"All dwellings (occupied, unoccupied, under construction), 2023",VAR_3_59,Dwellings,
+pct_age_65_plus,Usual residents aged 65 and over,VAR_1_83 / VAR_1_84,Usually resident population,
+pct_owner_occupied,"Households whose dwelling is owned or partly owned, or held in a family trust",(VAR_4_184 + VAR_4_186) / VAR_4_189,"Households in occupied private dwellings, stated",Unoccupied dwellings (eg holiday homes) are not included
+pct_rented,Households in rented dwellings,VAR_4_170 / VAR_4_189,"Households in occupied private dwellings, stated",Rented count taken from the sector of landlord total
+pct_rent_free_or_provided,Households not owning and not paying rent (eg employer-provided or family housing),(VAR_4_185 - VAR_4_170) / VAR_4_189,"Households in occupied private dwellings, stated",Derived by subtraction; random rounding makes small values noisy
+pct_renters_social_landlord,"Renting households whose landlord is Kāinga Ora, a council or a community housing provider",(VAR_4_164 + VAR_4_165 + VAR_4_167) / VAR_4_171,"Households in rented dwellings, stated",Iwi and Māori land trust landlords are not counted as social here
+median_weekly_rent,"Median weekly rent ($), rebuilt from rent bands",VAR_4_250 to VAR_4_257,"Households in rented dwellings, stated",Interpolated within $100 bands; treat as about plus or minus $10
+pct_renters_under_300,Renting households paying under $300 a week,(VAR_4_250 + VAR_4_251) / sum of bands,"Households in rented dwellings, stated",
+pct_heat_pump,Dwellings using a heat pump (any use),VAR_3_136 / VAR_3_146,"Occupied private dwellings, stated","Multiple answers allowed; shows use, not main heat source"
+pct_wood_burner,Dwellings using a wood burner (any use),VAR_3_140 / VAR_3_146,"Occupied private dwellings, stated",Multiple answers allowed
+pct_gas_fuel,Dwellings using gas (reticulated or bottled) to heat,VAR_3_113 / VAR_3_122,"Occupied private dwellings, stated",Cannot separate reticulated gas from LPG
+pct_no_heating,Dwellings using no heating,VAR_3_135 / VAR_3_146,"Occupied private dwellings, stated",
+pct_always_damp,Dwellings always damp,VAR_3_29 / VAR_3_34,"Occupied private dwellings, stated",Self-reported
+pct_mould_over_a4,Dwellings with mould larger than A4 always or sometimes,(VAR_3_41 + VAR_3_42) / VAR_3_46,"Occupied private dwellings, stated",Self-reported
+median_household_income,"Median total household income before tax ($), rebuilt from income bands",VAR_4_214 to VAR_4_221,"Households in occupied private dwellings, stated","Not adjusted for household size; top band capped at $300,000 for interpolation"
+pct_households_income_30k_or_less,"Households with total income of $30,000 or less",(VAR_4_214 + VAR_4_215) / VAR_4_224,"Households in occupied private dwellings, stated",Not adjusted for household size
+pct_unoccupied,Dwellings unoccupied on census night (residents away plus empty),(VAR_3_56 + VAR_3_57) / VAR_3_59,Dwellings,Stats NZ rates occupancy data moderate quality
+pct_empty,"Dwellings with no usual residents (holiday homes, for sale or rent, under repair)",VAR_3_57 / VAR_3_59,Dwellings,Holiday-home proxy; split between empty and residents away is noisy
+dwelling_growth_2018_2023_pct,"Change in total dwellings, 2018 to 2023 Census, on 2023 SA1 boundaries",VAR_3_59 (2023 vs 2018),Dwellings,
+pct_dwellings_in_split_sa1s,Data quality: dwellings in SA1s that straddle an EDB boundary,,Dwellings,Higher values mean more boundary uncertainty in all measures
+pct_population_nzdep_9_10,Usual residents living in NZDep2023 decile 9 or 10 SA1s,NZDep2023 (University of Otago),Usually resident population,"Relative index: about 20% nationally by design; describes areas, not households"
+nzdep_mean_score,Population-weighted mean NZDep2023 score,NZDep2023 (University of Otago),Usually resident population,"Score scaled to mean 1000, SD 100 nationally"

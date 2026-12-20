@@ -1,0 +1,102 @@
+edb,council,population_edb,population_council,year,gdp_m,gdp_per_capita,resident_share,gdp_m_est
+Alpine Energy,Mackenzie District,5121.0,5121.0,2025,430.0,77710.0,1.0,430.0
+Alpine Energy,Timaru District,47418.0,47556.0,2025,4013.0,80781.0,0.9971,4001.4
+Alpine Energy,Waimate District,7743.0,8106.0,2025,569.0,66860.0,0.9552,543.5
+Aurora Energy,Central Otago District,22326.0,24315.0,2025,1867.0,72517.0,0.9182,1714.3
+Aurora Energy,Dunedin City,123498.0,128874.0,2025,9532.0,71865.0,0.9583,9134.5
+Aurora Energy,Queenstown-Lakes District,47409.0,47820.0,2025,4914.0,91852.0,0.9914,4871.7
+Aurora Energy,Southland District,87.0,31842.0,2025,3028.0,89956.0,0.0027,8.2
+Buller Electricity,Buller District,8517.0,10440.0,2025,800.0,75048.0,0.8158,652.6
+Centralines,Central Hawke's Bay District,15489.0,15489.0,2025,828.0,51843.0,1.0,828.0
+Centralines,Hastings District,1674.0,85968.0,2025,6825.0,77170.0,0.0195,133.1
+Counties Energy,Auckland,88131.0,1656444.0,2025,161800.0,89521.0,0.0532,8607.8
+Counties Energy,Hauraki District,963.0,21306.0,2025,1018.0,46242.0,0.0452,46.0
+Counties Energy,Waikato District,24555.0,85938.0,2025,3867.0,42579.0,0.2857,1104.8
+EA Networks,Ashburton District,34746.0,34746.0,2025,2956.0,79381.0,1.0,2956.0
+EA Networks,Timaru District,138.0,47556.0,2025,4013.0,80781.0,0.0029,11.6
+Electra,Horowhenua District,36705.0,36705.0,2025,1573.0,41133.0,1.0,1573.0
+Electra,Kapiti Coast District,55914.0,55914.0,2025,1944.0,33540.0,1.0,1944.0
+Electricity Invercargill,Invercargill City,35088.0,55596.0,2025,5851.0,100984.0,0.6311,3692.6
+Firstlight Network,Gisborne District,51129.0,51129.0,2025,3093.0,58580.0,1.0,3093.0
+Firstlight Network,Wairoa District,8811.0,8811.0,2025,410.0,45997.0,1.0,410.0
+Horizon Networks,Kawerau District,7542.0,7542.0,2025,472.0,61721.0,1.0,472.0
+Horizon Networks,Rotorua District,552.0,74073.0,2025,5314.0,68623.0,0.0075,39.9
+Horizon Networks,Whakatane District,36981.0,37164.0,2025,2344.0,61223.0,0.9951,2332.5
+Horizon Networks,Ōpōtiki District,10098.0,10098.0,2025,500.0,48581.0,1.0,500.0
+MainPower NZ,Christchurch City,330.0,391404.0,2025,39976.0,95841.0,0.0008,32.0
+MainPower NZ,Hurunui District,13584.0,13584.0,2025,827.0,57789.0,1.0,827.0
+MainPower NZ,Kaikoura District,3891.0,4215.0,2025,200.0,45750.0,0.9231,184.6
+MainPower NZ,Waimakariri District,66237.0,66237.0,2025,2590.0,37183.0,1.0,2590.0
+Marlborough Lines,Kaikoura District,324.0,4215.0,2025,200.0,45750.0,0.0769,15.4
+Marlborough Lines,Marlborough District,49419.0,49419.0,2025,4249.0,83477.0,1.0,4249.0
+Nelson Electricity,Nelson City,22923.0,52590.0,2025,4505.0,82850.0,0.4359,1963.7
+Network Tasman,Buller District,147.0,10440.0,2025,800.0,75048.0,0.0141,11.3
+Network Tasman,Nelson City,29667.0,52590.0,2025,4505.0,82850.0,0.5641,2541.3
+Network Tasman,Tasman District,57855.0,57861.0,2025,3283.0,54880.0,0.9999,3282.7
+Network Waitaki,Waimate District,363.0,8106.0,2025,569.0,66860.0,0.0448,25.5
+Network Waitaki,Waitaki District,21792.0,23460.0,2025,1860.0,75820.0,0.9289,1727.8
+Northpower,Kaipara District,25557.0,25899.0,2025,1243.0,46355.0,0.9868,1226.6
+Northpower,Whangarei District,96669.0,96669.0,2025,7012.0,69798.0,1.0,7012.0
+Orion NZ,Christchurch City,391074.0,391404.0,2025,39976.0,95841.0,0.9992,39944.0
+Orion NZ,Selwyn District,78123.0,78123.0,2025,3807.0,43910.0,1.0,3807.0
+OtagoNet,Central Otago District,1728.0,24315.0,2025,1867.0,72517.0,0.0711,132.7
+OtagoNet,Clutha District,16074.0,18321.0,2025,1234.0,65671.0,0.8774,1082.7
+OtagoNet,Dunedin City,5376.0,128874.0,2025,9532.0,71865.0,0.0417,397.5
+OtagoNet,Waitaki District,1668.0,23460.0,2025,1860.0,75820.0,0.0711,132.2
+Powerco,Carterton District,10122.0,10122.0,2025,427.0,41386.0,1.0,427.0
+Powerco,Hauraki District,20343.0,21306.0,2025,1018.0,46242.0,0.9548,972.0
+Powerco,Manawatu District,32430.0,32430.0,2025,1549.0,45849.0,1.0,1549.0
+Powerco,Masterton District,27669.0,27669.0,2025,1512.0,52362.0,1.0,1512.0
+Powerco,Matamata-Piako District,36582.0,37125.0,2025,2930.0,74794.0,0.9854,2887.2
+Powerco,New Plymouth District,86754.0,86964.0,2025,8104.0,89872.0,0.9976,8084.6
+Powerco,Palmerston North City,87141.0,87141.0,2025,8890.0,97957.0,1.0,8890.0
+Powerco,Rangitikei District,15684.0,15684.0,2025,763.0,47493.0,1.0,763.0
+Powerco,Rotorua District,381.0,74073.0,2025,5314.0,68623.0,0.0051,27.1
+Powerco,Ruapehu District,3063.0,13089.0,2025,754.0,56006.0,0.234,176.4
+Powerco,South Taranaki District,29040.0,29040.0,2025,2503.0,83852.0,1.0,2503.0
+Powerco,South Waikato District,24492.0,25032.0,2025,1420.0,54771.0,0.9784,1389.3
+Powerco,South Wairarapa District,11799.0,11799.0,2025,393.0,32143.0,1.0,393.0
+Powerco,Stratford District,10140.0,10140.0,2025,489.0,46832.0,1.0,489.0
+Powerco,Tararua District,6747.0,18666.0,2025,942.0,49680.0,0.3615,340.5
+Powerco,Tauranga City,152871.0,152871.0,2025,13665.0,84936.0,1.0,13665.0
+Powerco,Thames-Coromandel District,32010.0,32010.0,2025,1345.0,41674.0,1.0,1345.0
+Powerco,Waipa District,714.0,58686.0,2025,3580.0,57970.0,0.0122,43.7
+Powerco,Western Bay of Plenty District,56217.0,56217.0,2025,3009.0,49839.0,1.0,3009.0
+Powerco,Whakatane District,168.0,37164.0,2025,2344.0,61223.0,0.0045,10.5
+Powerco,Whanganui District,47622.0,47622.0,2025,2665.0,54436.0,1.0,2665.0
+SIESA (not in ID),Southland District,480.0,31842.0,2025,3028.0,89956.0,0.0151,45.7
+Scanpower,Tararua District,11919.0,18666.0,2025,942.0,49680.0,0.6385,601.5
+The Lines Company,New Plymouth District,210.0,86964.0,2025,8104.0,89872.0,0.0024,19.4
+The Lines Company,Ruapehu District,10026.0,13089.0,2025,754.0,56006.0,0.766,577.6
+The Lines Company,Taupo District,9120.0,40305.0,2025,3380.0,79707.0,0.2263,764.9
+The Lines Company,Waitomo District,9561.0,9579.0,2025,728.0,73218.0,0.9981,726.6
+The Lines Company,Ōtorohanga District,3561.0,10416.0,2025,570.0,53233.0,0.3419,194.9
+The Power Company,Central Otago District,261.0,24315.0,2025,1867.0,72517.0,0.0107,20.0
+The Power Company,Clutha District,2247.0,18321.0,2025,1234.0,65671.0,0.1226,151.3
+The Power Company,Gore District,12708.0,12708.0,2025,1064.0,81854.0,1.0,1064.0
+The Power Company,Invercargill City,20508.0,55596.0,2025,5851.0,100984.0,0.3689,2158.4
+The Power Company,Queenstown-Lakes District,411.0,47820.0,2025,4914.0,91852.0,0.0086,42.3
+The Power Company,Southland District,31275.0,31842.0,2025,3028.0,89956.0,0.9822,2974.1
+Top Energy,Far North District,71427.0,71433.0,2025,3390.0,46106.0,0.9999,3389.7
+Unison Networks,Hastings District,84294.0,85968.0,2025,6825.0,77170.0,0.9805,6691.9
+Unison Networks,Napier City,64668.0,64668.0,2025,4509.0,67937.0,1.0,4509.0
+Unison Networks,Rotorua District,73140.0,74073.0,2025,5314.0,68623.0,0.9874,5247.0
+Unison Networks,South Waikato District,540.0,25032.0,2025,1420.0,54771.0,0.0216,30.7
+Unison Networks,Taupo District,31185.0,40305.0,2025,3380.0,79707.0,0.7737,2615.1
+Vector Lines,Auckland,1568268.0,1656444.0,2025,161800.0,89521.0,0.9468,153192.2
+Vector Lines,Kaipara District,342.0,25899.0,2025,1243.0,46355.0,0.0132,16.4
+WEL Networks,Hamilton City,174768.0,174768.0,2025,19218.0,100707.0,1.0,19218.0
+WEL Networks,Matamata-Piako District,543.0,37125.0,2025,2930.0,74794.0,0.0146,42.8
+WEL Networks,Waikato District,59283.0,85938.0,2025,3867.0,42579.0,0.6898,2667.5
+WEL Networks,Waipa District,5367.0,58686.0,2025,3580.0,57970.0,0.0915,327.6
+Waipa Networks,Waikato District,2100.0,85938.0,2025,3867.0,42579.0,0.0244,94.4
+Waipa Networks,Waipa District,52605.0,58686.0,2025,3580.0,57970.0,0.8964,3209.1
+Waipa Networks,Waitomo District,18.0,9579.0,2025,728.0,73218.0,0.0019,1.4
+Waipa Networks,Ōtorohanga District,6855.0,10416.0,2025,570.0,53233.0,0.6581,375.1
+Wellington Electricity,Lower Hutt City,107562.0,107565.0,2025,7280.0,63871.0,1.0,7280.0
+Wellington Electricity,Porirua City,59418.0,59418.0,2025,2897.0,46896.0,1.0,2897.0
+Wellington Electricity,Upper Hutt City,45759.0,45759.0,2025,1976.0,41579.0,1.0,1976.0
+Wellington Electricity,Wellington City,202725.0,202725.0,2025,34888.0,165545.0,1.0,34888.0
+Westpower,Buller District,1776.0,10440.0,2025,800.0,75048.0,0.1701,136.1
+Westpower,Grey District,14019.0,14019.0,2025,1199.0,82333.0,1.0,1199.0
+Westpower,Westland District,8892.0,8892.0,2025,688.0,73372.0,1.0,688.0
