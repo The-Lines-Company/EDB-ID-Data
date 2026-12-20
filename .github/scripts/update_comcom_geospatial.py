@@ -46,8 +46,8 @@ PAGE = (
 )
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (compatible; TLC-EDB-ID-Data/1.0; "
-        "+https://github.com/The-Lines-Company/EDB-ID-Data)"
+        "Mozilla/5.0 (compatible; TLC-nz-edb-comparison/1.0; "
+        "+https://github.com/The-Lines-Company/nz-edb-comparison)"
     )
 }
 # ComCom writes the day without a leading zero (2026.09.1), so allow 1 or 2 digits.

@@ -1,7 +1,7 @@
 """Build community and socioeconomic measures by EDB from the 2023 Census (SA1)
 and NZDep2023, using the SA1-to-EDB concordance in this folder.
 
-Usage (from the EDB-ID-Data root):
+Usage (from the nz-edb-comparison root):
     python community/network/build_edb_measures.py
 
 Reads:

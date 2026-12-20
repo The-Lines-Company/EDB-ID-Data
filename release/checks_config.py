@@ -1,4 +1,4 @@
-"""Release checks for EDB-ID-Data (public). Used by release/checks.py.
+"""Release checks for nz-edb-comparison (public). Used by release/checks.py.
 
 Each TABLES entry checks one file (the last match if the name has a wildcard).
 Keys: columns (must exist), rows (min, max), unique (key columns), ranges
@@ -9,7 +9,7 @@ should add up to a total row), fresh (warn when the latest period is old).
 
 import pandas as pd
 
-REPO = "EDB-ID-Data"
+REPO = "nz-edb-comparison"
 
 PCT = (0, 100)
 

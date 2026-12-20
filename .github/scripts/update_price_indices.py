@@ -11,7 +11,7 @@ Stops without writing if a series is missing or an already-published value moves
 """
 import os, re, io, csv, sys, html, zipfile, requests, pandas as pd
 
-H = {"User-Agent": "TLC EDB-ID-Data (github.com/The-Lines-Company/EDB-ID-Data)"}
+H = {"User-Agent": "TLC nz-edb-comparison (github.com/The-Lines-Company/nz-edb-comparison)"}
 PAGE = "https://www.stats.govt.nz/large-datasets/csv-files-for-download/"
 SERIES = {  # ref: (release file pattern, description)
     "CPIQ.SE9A":      ("consumers-price-index.*index-numbers", "CPI all groups (June 2017 qtr = 1000)"),

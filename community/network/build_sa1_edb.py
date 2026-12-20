@@ -1,7 +1,7 @@
 import geopandas as gpd, pandas as pd, numpy as np, warnings, time; warnings.filterwarnings("ignore")
 t=time.time()
 import sys, os
-# Usage (from the EDB-ID-Data root): python community/network/build_sa1_edb.py
+# Usage (from the nz-edb-comparison root): python community/network/build_sa1_edb.py
 # Assigns each 2023 SA1 to the EDB covering most of its area, using ENA network boundaries (CC BY-ND 4.0, published with ENA's agreement).
 ID="."
 ENA_MAP={"Westpower Ltd":"Westpower","Marlborough Lines Ltd":"Marlborough Lines","Scanpower Ltd":"Scanpower","WEL Networks":"WEL Networks","Northpower":"Northpower","Firstlight Network":"Firstlight Network","EA Networks":"EA Networks","CentraLines Ltd":"Centralines","Network Tasman Ltd":"Network Tasman","Powerco":"Powerco","Electra":"Electra","Counties Energy":"Counties Energy","Waipa Networks Ltd":"Waipa Networks","Vector":"Vector Lines","Alpine Energy Limited":"Alpine Energy","Unison Networks Ltd":"Unison Networks","The Power Company Ltd (managed by PowerNet)":"The Power Company","OtagoNet (managed by PowerNet)":"OtagoNet","Aurora Energy":"Aurora Energy","Top Energy":"Top Energy","The Lines Company":"The Lines Company","Wellington Electricity":"Wellington Electricity","Buller Electricity":"Buller Electricity","Orion New Zealand Ltd":"Orion NZ","Stewart Island Electrical Supply Authority":"SIESA (not in ID)","Electricity Invercargill Ltd (managed by PowerNet)":"Electricity Invercargill","Nelson Electricity Ltd":"Nelson Electricity","MainPower NZ Ltd":"MainPower NZ","Network Waitaki Ltd":"Network Waitaki","Horizon Networks":"Horizon Networks"}

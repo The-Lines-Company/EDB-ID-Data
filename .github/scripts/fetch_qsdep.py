@@ -14,7 +14,7 @@ PAGE = ("https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resourc
         "energy-statistics/energy-prices/electricity-cost-and-price-monitoring")
 OUT = os.path.join("pricing", "qsdep")
 MANIFEST = os.path.join(OUT, "manifest.csv")
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TLC-EDB-ID-Data/1.0; +https://github.com/The-Lines-Company/EDB-ID-Data)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TLC-nz-edb-comparison/1.0; +https://github.com/The-Lines-Company/nz-edb-comparison)"}
 ALLOWED = {"www.mbie.govt.nz", "mbie.govt.nz"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 lines = []
