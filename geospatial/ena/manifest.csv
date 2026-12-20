@@ -1,0 +1,2 @@
+source,file,url,sha256,bytes,retrieved
+ENA,geospatial/ena/ena_network_boundaries.geojson,https://data.nationalmap.co.nz/layer/92225-networkboundaries/,05f8185f1c1d61151e106008268c25b21a51c13c84fcda3acb3d490e44ba1a86,4281220,2026-12-11

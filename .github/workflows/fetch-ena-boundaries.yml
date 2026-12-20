@@ -1,0 +1,51 @@
+name: Fetch ENA network boundaries
+
+# Run by hand from the Actions tab. Downloads the ENA network boundary layer
+# (NationalMap layer 92225) into geospatial/ena/. Published with ENA's agreement
+# (CC BY-ND 4.0). Needs the NATIONALMAP_API_KEY repository secret.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fetch-ena-boundaries
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Fetch boundary files
+        id: fetch
+        env:
+          NATIONALMAP_API_KEY: ${{ secrets.NATIONALMAP_API_KEY }}
+        run: python .github/scripts/fetch_ena_boundaries.py
+
+      - name: Open and merge pull request
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="ena-boundaries-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898197+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add geospatial/ena
+          git commit -m "ENA network boundaries $(date -u +%Y-%m-%d)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "ENA network boundaries $(date -u +%Y-%m-%d)" \
+            --body "Fetched by the Fetch ENA network boundaries workflow. See the run summary and geospatial/ena/manifest.csv." \
+          || { echo "Could not open the PR; branch $BRANCH is pushed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh pr merge "$BRANCH" --merge \
+            || { echo "PR opened but not merged automatically; merge it by hand." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
