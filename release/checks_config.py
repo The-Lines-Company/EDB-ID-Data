@@ -107,8 +107,14 @@ TABLES = [
         "file": "price_indices/dpp4_inflators.csv",
         "columns": ["ry", "opex_index_actual", "capex_index_actual", "opex_index_decision"],
         "unique": ["ry"],
-        "not_null": ["ry", "opex_index_decision"],
+        "not_null": ["ry"],
         "ranges": {"opex_index_actual": (0.3, 1.5), "capex_index_actual": (0.3, 1.5), "opex_index_decision": (0.3, 1.5)},
+    },
+    {
+        "file": "price_indices/dpp4_comcom_inflators.csv",
+        "columns": ["ry", "opex_index_comcom", "capex_index_comcom"],
+        "unique": ["ry"],
+        "not_null": ["ry", "opex_index_comcom", "capex_index_comcom"],
     },
     {
         "file": "dpp/opex_capex_paths.csv",
@@ -315,6 +321,7 @@ BUNDLE = [
     "dpp/dpp4_progress.csv",
     "dpp/opex_capex_paths.csv",
     "price_indices/dpp4_inflators.csv",
+    "price_indices/dpp4_comcom_inflators.csv",
     "edb_metrics_wide.csv",
     "metric_definitions.csv",
     "peer_groups.csv",

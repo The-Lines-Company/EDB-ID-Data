@@ -19,13 +19,13 @@ Notes:
 - All EDBs not listed are exempt (consumer-owned) and not subject to price-quality regulation.
 - Aurora was on a CPP until 31 March 2026; its DPP4 figures start in RY27.
 - Electricity Ashburton Limited is EA Networks; Network Tasman includes Nelson Electricity.
-- Constant 2024 dollars use the DPP4 escalators rebuilt in `../price_indices/dpp4_inflators.csv` (built by
-  `../price_indices/build_dpp4_inflators.py`): opex 60% all-industries LCI and 40% all-industries PPI plus 0.3% a
-  year; capex All-Groups CGPI plus 0.8% a year (DPP4 final decision, Attachments B and C). Actuals are deflated with
-  outturn indices; opex allowances with ComCom's own forecast escalators (Attachment C, Table C16), which recovers
-  its constant 2024 allowance. The gap between the two is reported as the inflation effect. The commissioned-asset
-  allowance stays nominal until ComCom's CGPI forecast (in its DPP4 financial model) is held. March-year averages,
-  PPI inputs and the LCI all-sectors series are assumptions to confirm against that model.
+- Constant 2024 dollars use the DPP4 escalators (`../price_indices/dpp4_inflators.csv`, built by
+  `../price_indices/build_dpp4_inflators.py`): opex 60% LCI (all sectors, salary and wage rates) and 40% PPI (inputs,
+  all industries) plus 0.3% a year; capex All-Groups CGPI plus 0.8% a year; March-year averages, 2024 = 1. Allowances
+  are deflated with ComCom's own index values from its DPP4 Input cost inflators model
+  (`../price_indices/dpp4_comcom_inflators.csv`), which returns its constant 2024 allowances; actuals with the same
+  method on outturn Stats NZ indices. The gap between the two is reported as the inflation effect (positive: actual
+  input-price inflation ran above ComCom's forecast).
 - Reliability uses raw disclosed SAIDI/SAIFI. The values assessed against the standards cap major events at the
   boundary values (and treat notified planned outages differently); they are in each EDB's annual compliance
   statement, not in information disclosure, so a raw figure above the limit does not by itself mean a breach.
