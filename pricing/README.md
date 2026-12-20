@@ -16,6 +16,7 @@
 | `methodology_ry27_url` | Current pricing methodology |
 | `other_ry27_urls` | Other current pricing documents (extra regional schedules, pricing policy, cost of supply model), separated by `;` |
 | `doc_patterns` | Filename or path fragments that identify pricing documents on the page, separated by `;` |
+| `allowed_hosts` | Extra websites the fetcher may download this EDB's documents from, beyond those in its URLs (e.g. a file-hosting service the links redirect to), separated by `;`. The fetcher refuses any other host |
 | `access_test` | Result of a test fetch of `pricing_page_url` on 6 Dec 2026 (see below) |
 | `runner_result` | What happened for this EDB on the first GitHub Actions run |
 | `fetch_mode` | What the scheduled fetcher should do for this EDB |
