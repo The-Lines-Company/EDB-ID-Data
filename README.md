@@ -52,7 +52,9 @@ draft is the approval.
 
 ## Sources and licences
 
-Please cite the original publisher when you use figures from here, and the release you took them from.
+TLC's own data and documents are licensed CC BY 4.0 and the code MIT (see `LICENSE-DATA.md` and `LICENSE`).
+Third-party data keeps its own terms: please cite the original publisher when you use figures from here, and
+the release you took them from.
 
 - **Commerce Commission:** Information Disclosure dataset, DPP determinations and models, geospatial data.
 - **Stats NZ:** price indices, 2023 Census (CC BY 4.0).
