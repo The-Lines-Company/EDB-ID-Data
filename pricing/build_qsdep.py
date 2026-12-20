@@ -1,7 +1,7 @@
 """Tidy MBIE's Quarterly Survey of Domestic Electricity Prices (QSDEP) and
 cross-check its lines component against our schedule-based lines charges.
 
-Usage (from the EDB-ID-Data root): python pricing/build_qsdep.py
+Usage (from the nz-edb-comparison root): python pricing/build_qsdep.py
 Reads pricing/qsdep/qsdep_*.xlsx and pricing/annual_charge_8000kWh_RY27.csv.
 Writes:
 - pricing/qsdep_prices.csv: town, date and component (retail, lines,

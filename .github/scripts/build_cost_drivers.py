@@ -35,7 +35,7 @@ OUT = os.path.join("geospatial", "cost_drivers")
 KEY = os.environ.get("LRIS_API_KEY", "").strip()
 SCALE = 2          # read the 8 m DEM at 16 m
 PAGE = 5000        # WFS features per request
-UA = {"User-Agent": "TLC-EDB-ID-Data/1.0 (+https://github.com/The-Lines-Company/EDB-ID-Data)"}
+UA = {"User-Agent": "TLC-nz-edb-comparison/1.0 (+https://github.com/The-Lines-Company/nz-edb-comparison)"}
 GROUPS = {
     "exotic_forest": ["Exotic Forest", "Forest - Harvested"],
     "indigenous_forest": ["Indigenous Forest", "Broadleaved Indigenous Hardwoods"],

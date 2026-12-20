@@ -1,6 +1,6 @@
 """Summarise MBIE's Modelled Territorial Authority GDP (MTAGDP) by district council.
 
-Usage (from the EDB-ID-Data root): python community/build_council_gdp.py
+Usage (from the nz-edb-comparison root): python community/build_council_gdp.py
 Writes community/council_gdp.csv: for each territorial authority (and New
 Zealand), latest-year total GDP ($m, nominal), population and GDP per capita,
 five-year compound annual growth, and industry shares of GDP in the latest year

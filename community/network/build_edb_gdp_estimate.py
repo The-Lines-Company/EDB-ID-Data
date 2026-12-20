@@ -1,7 +1,7 @@
 """Indicative GDP for each EDB's area, apportioning MBIE district GDP by the
 share of each district's usual residents (2023 Census) that live in the EDB.
 
-Usage (from the EDB-ID-Data root):
+Usage (from the nz-edb-comparison root):
     python community/network/build_edb_gdp_estimate.py
 Reads community/network/edb_council_community_measures.csv,
 community/council_community_measures.csv and community/council_gdp.csv.

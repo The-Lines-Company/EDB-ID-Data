@@ -7,7 +7,7 @@ but don't block a release.
 Usage (from the repo root):
     python release/checks.py [--report release_report.md] [--json release_checks.json]
 
-The same engine is used in EDB-ID-Data and EDB-Licensed-Data; only
+The same engine is used in nz-edb-comparison and EDB-Licensed-Data; only
 checks_config.py differs. Standard library, pandas and duckdb only.
 """
 

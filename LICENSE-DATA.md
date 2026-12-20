@@ -16,7 +16,7 @@ This covers, for example, the metric library (`edb_metrics_wide.csv`, `metric_de
 register and tariff tables, figures extracted from compliance statements and annual reports, the DPP4 tables,
 the peer groups, the community measures and the READMEs.
 
-Attribute as: "Source: EDB-ID-Data, The Lines Company (release name), from [original publisher]".
+Attribute as: "Source: nz-edb-comparison, The Lines Company (release name), from [original publisher]".
 
 ## Third-party data keeps its own terms
 

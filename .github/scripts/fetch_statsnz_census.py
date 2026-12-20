@@ -56,7 +56,7 @@ KEY = os.environ.get("STATSNZ_DATAFINDER_KEY", "").strip()
 S = requests.Session()
 S.headers.update({
     "Authorization": f"key {KEY}",
-    "User-Agent": "TLC-EDB-ID-Data/1.0 (+https://github.com/The-Lines-Company/EDB-ID-Data)",
+    "User-Agent": "TLC-nz-edb-comparison/1.0 (+https://github.com/The-Lines-Company/nz-edb-comparison)",
 })
 lines = []
 

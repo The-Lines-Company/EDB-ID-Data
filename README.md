@@ -8,7 +8,7 @@ maintains it and shares it with the industry. Anyone can use it, with attributio
 ## Three ways to use it
 
 **1. Ask Claude.** Connect Claude to GitHub and point it at this repository
-(`The-Lines-Company/EDB-ID-Data`). Claude reads `CLAUDE.md`, which sets out the conventions, deflators and
+(`The-Lines-Company/nz-edb-comparison`). Claude reads `CLAUDE.md`, which sets out the conventions, deflators and
 caveats, so you get the same answers TLC does. Ask questions in plain language, or ask for a dashboard. For
 example:
 

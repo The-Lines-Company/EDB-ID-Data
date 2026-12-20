@@ -13,7 +13,7 @@ LANDING = ("https://www.mbie.govt.nz/business-and-employment/economic-growth/"
            "regional-economic-development/modelled-territorial-authority-gross-domestic-product")
 OUT = os.path.join("community", "mtagdp")
 MANIFEST = os.path.join(OUT, "manifest.csv")
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TLC-EDB-ID-Data/1.0; +https://github.com/The-Lines-Company/EDB-ID-Data)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TLC-nz-edb-comparison/1.0; +https://github.com/The-Lines-Company/nz-edb-comparison)"}
 ALLOWED = {"www.mbie.govt.nz", "mbie.govt.nz"}
 lines = []
 

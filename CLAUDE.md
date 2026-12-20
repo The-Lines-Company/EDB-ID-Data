@@ -1,4 +1,4 @@
-# Working in EDB-ID-Data
+# Working in nz-edb-comparison
 
 Instructions for Claude (and anyone else) answering questions or building outputs from this repository. Read
 `README.md` first for what the repository holds; this file covers how to use it correctly.
@@ -113,7 +113,7 @@ Pick the deflator by the question being asked, and say which one was used:
   their own pull requests.
 - **Approved releases** are the GitHub releases (Releases page). Each has a checks report, a manifest (SHA-256
   of each file) and a data bundle. For anything to be relied on (a Board paper, a submission), use a published
-  release and cite its name, for example "EDB-ID-Data v2026.12.21-2".
+  release and cite its name, for example "nz-edb-comparison v2026.12.21".
 - `release/checks.py` runs the release checks. Run it after changing data; a pull request that fails it will
   not be merged.
 

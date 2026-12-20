@@ -39,8 +39,8 @@ PAGE = (
 )
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (compatible; TLC-EDB-ID-Data/1.0; "
-        "+https://github.com/The-Lines-Company/EDB-ID-Data)"
+        "Mozilla/5.0 (compatible; TLC-nz-edb-comparison/1.0; "
+        "+https://github.com/The-Lines-Company/nz-edb-comparison)"
     )
 }
 FULL_RE = re.compile(r'href="([^"]*EDB_ID_Full_(\d{4})[-.](\d{2})[-.](\d{2})\.parquet)"', re.I)

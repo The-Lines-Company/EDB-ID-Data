@@ -20,7 +20,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-UA = "TLC-EDB-ID-Data/1.0 (The Lines Company; github.com/The-Lines-Company)"
+UA = "TLC-nz-edb-comparison/1.0 (The Lines Company; github.com/The-Lines-Company)"
 ALLOWED_HOSTS = {
     "data.nationalmap.co.nz",
 }
