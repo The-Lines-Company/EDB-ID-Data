@@ -80,7 +80,7 @@ def read_manifest():
 
 def save(source, folder, name, data, public_url, manifest):
     sha = hashlib.sha256(data).hexdigest()
-    key = (source, name)
+    key = (source, f"{folder}/{name}")
     if key in manifest and manifest[key]["sha256"] == sha:
         out(f"- {source} `{name}`: unchanged")
         return False
@@ -119,7 +119,9 @@ def main():
             if n == 0:
                 raise RuntimeError("WFS returned no features")
             names = sorted({str(f.get("properties", {}).get("Name")) for f in gj["features"]})
-            # Stable bytes so an unchanged layer isn't re-committed
+            # Stable bytes so an unchanged layer isn't re-committed: drop the WFS response
+            # timestamp, which changes on every request
+            gj.pop("timeStamp", None)
             data = json.dumps(gj, sort_keys=True, separators=(",", ":")).encode()
             changed |= save("ENA", "geospatial/ena", "ena_network_boundaries.geojson",
                             data, public_url, manifest)
