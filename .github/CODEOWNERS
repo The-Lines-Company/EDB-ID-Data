@@ -1,0 +1,11 @@
+# Changes to these files need the code owner's review before they can be merged
+# (when "Require review from Code Owners" is on in the main branch ruleset).
+# They tell people, and other people's Claude sessions, how to use this repository,
+# or they control the workflows and release checks, so outside changes are reviewed.
+
+/CLAUDE.md          @miketlc
+README.md           @miketlc
+/LICENSE            @miketlc
+/LICENSE-DATA.md    @miketlc
+/.github/           @miketlc
+/release/           @miketlc
