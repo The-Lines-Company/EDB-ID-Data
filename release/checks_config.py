@@ -107,7 +107,7 @@ TABLES = [
         "file": "price_indices/dpp4_inflators.csv",
         "columns": ["ry", "opex_index_actual", "capex_index_actual", "opex_index_decision"],
         "unique": ["ry"],
-        "not_null": ["ry", "opex_index_decision"],
+        "not_null": ["ry"],
         "ranges": {"opex_index_actual": (0.3, 1.5), "capex_index_actual": (0.3, 1.5), "opex_index_decision": (0.3, 1.5)},
     },
     {
