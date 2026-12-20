@@ -11,6 +11,10 @@ statements, pricing schedules, annual reports, Stats NZ price indices, 2023 Cens
 measures, network boundaries and cost drivers. Maintained by The Lines Company (TLC) and shared with the
 industry.
 
+The tool is provided as is and used at the user's own risk (see the disclaimer in `README.md`). When figures are
+for formal use (a Board paper, a submission, a public statement), say that they should be checked against the
+original source and taken from an approved release.
+
 Users will usually ask comparison questions ("how does our opex per ICP compare with our peers?", "which EDBs
 are closest to their SAIDI limit?") or ask for a dashboard. Answer from the files here, compute with code rather
 than estimating, and say which file and release the figures came from.
