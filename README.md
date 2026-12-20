@@ -5,6 +5,16 @@ reliability, prices, DPP4 progress, ownership and the communities each network s
 the Commerce Commission's Information Disclosure data and kept up to date automatically. The Lines Company (TLC)
 maintains it and shares it with the industry. Anyone can use it, with attribution (see "Sources and licences").
 
+## Disclaimer
+
+This tool is provided by The Lines Company (TLC) as is, for information only, and is used at your own risk. TLC
+makes no warranty that the data, analysis or any answers generated from it are accurate, complete or current, and
+accepts no liability for any loss arising from their use. Figures are compiled from third-party sources, some
+extracted from documents by hand or by OCR, and may contain errors. Check anything you rely on against the original
+source and use an approved release. The tool is not endorsed by the Commerce Commission, Electricity Networks
+Aotearoa or any other publisher of the data, and nothing in it is regulatory, legal or financial advice. Please
+report errors as a GitHub issue.
+
 ## Three ways to use it
 
 **1. Ask Claude.** Connect Claude to GitHub and point it at this repository

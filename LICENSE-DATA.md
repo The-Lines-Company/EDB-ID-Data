@@ -33,7 +33,12 @@ attribute the original publisher. The attribution table in `CLAUDE.md` lists eac
 - EDBs and their trusts: figures extracted from their published documents are cited to source; the documents
   themselves are not republished here.
 
-## No warranty
+## Disclaimer
 
-The data is provided as is, without warranty. Check figures against the original source before relying on them,
-and use an approved release (see the Releases page) for anything formal.
+This tool is provided by The Lines Company (TLC) as is, for information only, and is used at your own risk. TLC
+makes no warranty that the data, analysis or any answers generated from it are accurate, complete or current, and
+accepts no liability for any loss arising from their use. Figures are compiled from third-party sources, some
+extracted from documents by hand or by OCR, and may contain errors. Check anything you rely on against the original
+source and use an approved release. The tool is not endorsed by the Commerce Commission, Electricity Networks
+Aotearoa or any other publisher of the data, and nothing in it is regulatory, legal or financial advice. Please
+report errors as a GitHub issue.
